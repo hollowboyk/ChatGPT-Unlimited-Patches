@@ -33,6 +33,35 @@ class PromptCatalogTest {
     }
 
     @Test
+    fun placeholderKeysAreDistinctAndKeepFirstAppearanceOrder() {
+        val prompt = PromptTemplate(
+            id = "test-placeholders",
+            title = "Teste",
+            category = PromptCategory.STUDY,
+            description = "Teste de campos",
+            content = "{{topic}} e {{level}}; novamente {{topic}}."
+        )
+
+        assertEquals(linkedSetOf("topic", "level"), prompt.placeholderKeys())
+    }
+
+    @Test
+    fun missingPlaceholderKeysTreatBlankValuesAsMissing() {
+        val prompt = PromptTemplate(
+            id = "test-missing",
+            title = "Teste",
+            category = PromptCategory.STUDY,
+            description = "Teste de campos ausentes",
+            content = "{{topic}} {{level}} {{format}}"
+        )
+
+        assertEquals(
+            linkedSetOf("level", "format"),
+            prompt.missingPlaceholderKeys(mapOf("topic" to "História", "level" to "  "))
+        )
+    }
+
+    @Test
     fun renderingReplacesKnownPlaceholdersAndPreservesUnknownOnes() {
         val prompt = PromptTemplate(
             id = "test-render",
