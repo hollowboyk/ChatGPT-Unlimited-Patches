@@ -1,3 +1,9 @@
+## [1.0.0-dev.7](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* ignore blank Morphe package credentials ([9407c93](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/9407c935d2ac6d1f436eeb3760f7c9c85fe19a6a))
+
 ## [1.0.0-dev.6](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-07)
 
 ### ✨ New Features
