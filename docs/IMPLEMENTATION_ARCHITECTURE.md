@@ -71,4 +71,4 @@ This project is an independent client customization project. It must not:
 
 ## Current state
 
-The module catalog and roadmap exist. This architecture is now documented. No ChatGPT-specific patch has been implemented or verified yet.
+The module catalog, roadmap, local prompt catalog/library, versioned snapshot codec, platform-neutral persistence boundary, and automated tests exist. Morphe patch conventions and the distinction between APK-build-time resource APIs and installed-app runtime storage have been documented in [MORPHE_INTEGRATION_STATUS.md](MORPHE_INTEGRATION_STATUS.md). No concrete Android storage adapter, ChatGPT-specific patch entry point, or verified APK fingerprint has been implemented yet.
