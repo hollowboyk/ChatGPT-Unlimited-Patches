@@ -1,3 +1,10 @@
+## [1.0.0-dev.14](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.13...v1.0.0-dev.14) (2026-12-07)
+
+### ✨ New Features
+
+* **models:** add file-backed selection preference ([1b72330](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/1b723306d59eebd0dc069206756651be5fd97e55))
+* **models:** persist authorized model selection ([be14fbd](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/be14fbdf3be1c5e1ddf15539c6a35580a7939f0d))
+
 ## [1.0.0-dev.13](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.12...v1.0.0-dev.13) (2026-12-07)
 
 ### ✨ New Features
