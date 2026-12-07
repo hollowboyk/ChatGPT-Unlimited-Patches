@@ -27,25 +27,27 @@ The Model Switcher is limited to models exposed by the installed client and auth
 
 ## Current implementation status
 
-The repository now contains:
-- A Kotlin module catalog and documented acceptance criteria for all 14 modules.
-- Local, platform-neutral foundations for each module, with unit tests.
-- A prompt-template catalog, custom prompt library, favorites, versioned snapshots, and file-backed snapshot storage.
+The repository contains:
+- A Kotlin catalog and documented acceptance criteria for all 14 modules.
+- Platform-neutral local foundations and automated tests for module data models and validation.
+- A prompt-template catalog, custom prompt library, favorites, versioned snapshots, and file-backed persistence.
+- User-controlled memory notes with validated snapshots and file-backed persistence.
+- Bounded Agent plans with checklist rendering and validated snapshot persistence.
 - A versioned ZIP backup format with SHA-256 integrity checks, path allowlisting, and bounded sizes.
 - APK/APKM/APKS/XAPK and DEX inventory tools with Python tests.
 - GitHub Actions workflows for Kotlin/Morphe builds and Python tooling tests.
 
-These foundations are **not equivalent to 14 finished ChatGPT patches**. No ChatGPT-specific Morphe entry point or verified target-app fingerprint is currently included. The modules still need their appropriate service/client integrations and target-device validation.
+**Build evidence:** CI run [47879907740](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/actions/runs/47879907740) completed successfully on commit `4bd9315f859063cf198e417dfdc24c06d16dbc49`. It ran `./gradlew --no-daemon buildAndroid`, including Kotlin compilation, Android API checks, and the JUnit test task. The generated development artifact is available [here](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/actions/runs/47879907740/artifacts/16087332016).
 
-## Build
+These foundations are **not equivalent to 14 finished ChatGPT patches**. No ChatGPT-specific Morphe entry point or verified target-app fingerprint is currently included. The modules still need appropriate service/client integrations and target-device validation.
 
-The CI build uses the repository's pinned Gradle/Morphe toolchain. To build locally:
+## Build locally
 
 ```bash
 ./gradlew --no-daemon buildAndroid
 ```
 
-The generated Morphe patch bundle is placed under `patches/build/libs/`. CI also publishes a temporary workflow artifact for inspection; a workflow artifact is not the same as a signed, versioned public release.
+The generated Morphe patch bundle is placed under `patches/build/libs/`. A CI workflow artifact is a development build, not a signed, versioned public release.
 
 ## Compatibility and validation
 
