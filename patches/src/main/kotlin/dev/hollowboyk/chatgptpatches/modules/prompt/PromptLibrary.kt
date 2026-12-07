@@ -72,4 +72,37 @@ class PromptLibrary(
 
     fun favorites(): List<PromptTemplate> =
         all().filter { favoriteIds.contains(it.id) }
+
+    /** Creates a complete snapshot of custom templates and favorite IDs. */
+    fun snapshot(): PromptLibrarySnapshot =
+        PromptLibrarySnapshot(
+            customTemplates = customTemplates.values.toList(),
+            favoriteIds = favoriteIds.toSet()
+        )
+
+    /**
+     * Restores a snapshot atomically. Returns false without changing the
+     * current library if any custom template or favorite reference is invalid.
+     */
+    fun restoreSnapshot(snapshot: PromptLibrarySnapshot): Boolean {
+        val incomingIds = snapshot.customTemplates.map { it.id }
+        if (incomingIds.any { id ->
+                !id.startsWith("custom-") ||
+                    id.length <= "custom-".length ||
+                    builtIns.containsKey(id)
+            }) return false
+        if (incomingIds.size != incomingIds.toSet().size) return false
+        if (snapshot.customTemplates.any {
+                it.title.isBlank() || it.content.isBlank()
+            }) return false
+
+        val availableIds = builtIns.keys + incomingIds
+        if (!availableIds.containsAll(snapshot.favoriteIds)) return false
+
+        customTemplates.clear()
+        snapshot.customTemplates.forEach { customTemplates[it.id] = it }
+        favoriteIds.clear()
+        favoriteIds.addAll(snapshot.favoriteIds)
+        return true
+    }
 }
