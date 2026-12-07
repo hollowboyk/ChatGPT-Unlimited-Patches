@@ -46,6 +46,14 @@ This document defines the intended scope of the 14 planned modules. A roadmap en
 - **Unlimited Files:** user-selected file import policy validates type, size, and safe display name; no Android picker or upload integration.
 - **Unlimited PDF:** bounded header/end-marker preflight exists; no PDF parser, renderer, OCR, or app integration.
 
+- **Unlimited Images:** structured image prompt builder with supported aspect-ratio validation; no generation engine or account-limit bypass.
+- **Unlimited Voice:** local transcript normalization; no audio capture or speech recognition.
+- **Unlimited Memory:** local user-authored note collection with CRUD, tags, and search; no private app/server memory access.
+- **Unlimited Agent:** bounded user-authored plan/checklist builder; does not execute actions.
+- **Unlimited GPTs:** local directory/search/favorites for entries supplied by the user or authorized source.
+- **Unlimited Model Switcher:** selector limited to enabled models supplied by the client/account.
+- **Unlimited Web:** HTTP/HTTPS source organizer with credential-bearing URLs rejected; does not perform searches.
+
 ## Status model
 
 - PLANNED: scoped but not implemented.
