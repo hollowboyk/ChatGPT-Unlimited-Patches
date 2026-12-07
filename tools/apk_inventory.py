@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -40,8 +41,15 @@ def inspect_apk_bytes(name: str, data: bytes) -> dict:
             result["zip_valid"] = bad_member is None
             result["dex_files"] = sorted(
                 member for member in apk.namelist()
-                if member == "classes.dex"
-                or (member.startswith("classes") and member.endswith(".dex"))
+                if re.fullmatch(r"classes(?:[0-9]+)?\.dex", member)
+            )
+            members = set(apk.namelist())
+            result["has_manifest"] = "AndroidManifest.xml" in members
+            result["has_resources"] = "resources.arsc" in members
+            result["signing_metadata"] = sorted(
+                member for member in members
+                if member.startswith("META-INF/")
+                and member.upper().endswith((".RSA", ".DSA", ".EC", ".SF"))
             )
             if bad_member:
                 result["error"] = f"Corrupt ZIP member: {bad_member}"
@@ -99,7 +107,11 @@ def main() -> int:
     if args.output:
         args.output.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
-    return 0 if report["apk_count"] else 3
+    if not report["apk_count"]:
+        return 3
+    if any(not entry["zip_valid"] for entry in report["apk_entries"]):
+        return 4
+    return 0
 
 
 if __name__ == "__main__":
