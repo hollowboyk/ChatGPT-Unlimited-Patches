@@ -41,7 +41,7 @@ def read_uleb128(data: bytes, offset: int, limit: int) -> tuple[int, int]:
 
 
 def parse_dex(data: bytes, name: str = "classes.dex") -> dict:
-    if len(data) < 0x70 or not data.startswith(b"dex\\n"):
+    if len(data) < 0x70 or not data.startswith(b"dex\n"):
         raise DexFormatError("Not a standard DEX file or header is truncated")
     if data[7] != 0:
         raise DexFormatError("Invalid DEX magic terminator")
@@ -90,7 +90,7 @@ def parse_dex(data: bytes, name: str = "classes.dex") -> dict:
         if cursor < header_size or cursor >= file_size:
             raise DexFormatError("string_data offset is outside the DEX file")
         _utf16_size, cursor = read_uleb128(data, cursor, file_size)
-        end = data.find(b"\\x00", cursor, file_size)
+        end = data.find(b"\x00", cursor, file_size)
         if end < 0:
             raise DexFormatError("Unterminated DEX string_data")
         return data[cursor:end].decode("utf-8", errors="replace")
@@ -176,7 +176,7 @@ def main() -> int:
     }
     rendered = json.dumps(report, indent=2, ensure_ascii=False)
     if args.output:
-        args.output.write_text(rendered + "\\n", encoding="utf-8")
+        args.output.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
     return 0 if parsed else 3
 
