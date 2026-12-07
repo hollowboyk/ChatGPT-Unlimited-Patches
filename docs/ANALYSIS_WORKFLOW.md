@@ -34,3 +34,21 @@ No ChatGPT-specific class/method fingerprint has been approved yet. No functiona
 ## Boundaries
 
 Patches may add local conveniences and interface customizations. They must not bypass paid subscriptions, model access entitlements, server-side usage limits, authentication, or access controls.
+
+## Local DEX class inventory tool
+
+The repository includes `tools/dex_inventory.py`, a read-only Python standard-library utility. It can read a standalone DEX file, an APK, or an APKM/APKS/XAPK bundle and produce a JSON report with DEX versions, class descriptors, and package counts.
+
+Example:
+
+```bash
+python3 tools/dex_inventory.py ChatGPT.apkm --output dex-inventory.json
+```
+
+For an APK:
+
+```bash
+python3 tools/dex_inventory.py base.apk --output dex-inventory.json
+```
+
+The tool parses the DEX header and class/type/string tables; it does not decompile methods, infer patch points, or modify the input. Use JADX or baksmali next to inspect the exact candidate methods and their instructions. Treat class names as navigation evidence only. The Python CI workflow runs synthetic fixtures and does not certify compatibility with the ChatGPT APK.
