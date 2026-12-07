@@ -6,6 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import kotlin.io.path.createTempDirectory
 
 class MemoryNotePersistenceTest {
     private class MemoryStore(var value: String? = null) : MemoryNoteSnapshotStore {
@@ -48,7 +49,7 @@ class MemoryNotePersistenceTest {
     }
 
     @Test fun fileStorePersistsAcrossInstancesAndEnforcesSizeLimit() {
-        val directory = createTempDir(prefix = "memory-snapshot-test")
+        val directory = createTempDirectory(prefix = "memory-snapshot-test").toFile()
         try {
             val file = File(directory, "memory.properties")
             val first = FileMemoryNoteSnapshotStore(file)
