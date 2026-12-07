@@ -28,22 +28,29 @@ Every module below must have a documented scope, real implementation, tests, a M
 
 - [x] Unlimited Research: structured brief builder and prompt rendering implemented.
 - [ ] Unlimited Research: authorized search integration and target-app validation.
-- [ ] Unlimited Images.
-- [ ] Unlimited Voice.
+- [x] Unlimited Images: structured image prompt builder and aspect-ratio validation.
+- [ ] Unlimited Images: image service integration and device validation.
+- [x] Unlimited Voice: local transcript normalization and input bounds.
+- [ ] Unlimited Voice: audio/transcription integration and device validation.
 - [x] Unlimited Code: validated language-aware code task prompt builder implemented.
 - [ ] Unlimited Code: ChatGPT workflow integration and target-app validation.
 - [x] Unlimited Files: user-selected file type, size, and display-name policy implemented.
 - [ ] Unlimited Files: Android picker/content resolver and upload integration.
-- [ ] Unlimited Memory.
-- [ ] Unlimited Agent.
-- [ ] Unlimited GPTs.
-- [ ] Unlimited Model Switcher.
+- [x] Unlimited Memory: local user-authored note collection with CRUD and search.
+- [ ] Unlimited Memory: persistence and authorized ChatGPT memory integration.
+- [x] Unlimited Agent: validated user-authored task plan and checklist renderer.
+- [ ] Unlimited Agent: permitted tool execution and UI integration.
+- [x] Unlimited GPTs: local directory, search, favorites, and URL validation.
+- [ ] Unlimited GPTs: authorized discovery and ChatGPT UI integration.
+- [x] Unlimited Model Switcher: selector restricted to supplied enabled model options.
+- [ ] Unlimited Model Switcher: client-visible model discovery and target-app integration.
 - [ ] Unlimited Prompt.
 - [x] Unlimited Translator: language validation and bounded lossless text chunking implemented.
 - [ ] Unlimited Translator: authorized translation provider and target-app integration tested.
 - [x] Unlimited PDF: bounded PDF header/end-marker preflight implemented.
 - [ ] Unlimited PDF: actual PDF parsing and ChatGPT attachment integration.
-- [ ] Unlimited Web.
+- [x] Unlimited Web: safe HTTP/HTTPS source organizer.
+- [ ] Unlimited Web: authorized browsing/search integration.
 - [x] Unlimited Backup: local versioned archive codec, integrity validation, path allowlisting, and size limits implemented.
 - [ ] Unlimited Backup: Android export picker, restore integration, and on-device validation.
 
