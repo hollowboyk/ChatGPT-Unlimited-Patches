@@ -16,8 +16,26 @@ data class PromptTemplate(
     val content: String
 ) {
     /**
+     * Returns the distinct placeholder keys used by this template, in order
+     * of first appearance. Keys follow the format {{topic}}.
+     */
+    fun placeholderKeys(): Set<String> =
+        PLACEHOLDER_PATTERN.findAll(content)
+            .map { it.groupValues[1] }
+            .toCollection(LinkedHashSet())
+
+    /**
+     * Returns placeholder keys that have no non-blank supplied value.
+     * This lets a UI request only the information the template needs.
+     */
+    fun missingPlaceholderKeys(values: Map<String, String>): Set<String> =
+        placeholderKeys().filterTo(LinkedHashSet()) { key ->
+            values[key].isNullOrBlank()
+        }
+
+    /**
      * Replaces placeholders such as {{topic}} with supplied values.
-     * Unknown placeholders are intentionally left untouched.
+     * Unknown or unsupplied placeholders are intentionally left untouched.
      */
     fun render(values: Map<String, String> = emptyMap()): String {
         var result = content
@@ -27,6 +45,10 @@ data class PromptTemplate(
             }
         }
         return result
+    }
+
+    private companion object {
+        val PLACEHOLDER_PATTERN = Regex("""\\{\\{([A-Za-z][A-Za-z0-9_]*)}}""")
     }
 }
 
