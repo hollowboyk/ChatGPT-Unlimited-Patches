@@ -25,7 +25,7 @@ enum class PatchModule(
     TRANSLATOR("unlimited-translator", "Unlimited Translator", "Translation workflow helpers.", ImplementationStatus.PLANNED),
     PDF("unlimited-pdf", "Unlimited PDF", "PDF preparation and workflow helpers within supported file capabilities.", ImplementationStatus.PLANNED),
     WEB("unlimited-web", "Unlimited Web", "Web research workflow helpers using supported browsing capabilities.", ImplementationStatus.PLANNED),
-    BACKUP("unlimited-backup", "Unlimited Backup", "User-initiated export and backup helpers with clear privacy controls.", ImplementationStatus.PLANNED)
+    BACKUP("unlimited-backup", "Unlimited Backup", "User-initiated export and backup helpers with clear privacy controls.", ImplementationStatus.IN_DEVELOPMENT)
 }
 
 enum class ImplementationStatus { PLANNED, IN_DEVELOPMENT, IMPLEMENTED, VERIFIED }
