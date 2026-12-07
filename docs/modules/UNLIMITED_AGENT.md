@@ -6,7 +6,8 @@
 - Checklist rendering only; it does not execute steps or call tools.
 - Versioned Properties snapshot codec with validation and Unicode-safe round trips.
 - Storage interface and persistence coordinator for explicit caller-provided storage.
-- JUnit coverage for round-trip, invalid versions, malformed plans, and restore behavior.
+- File-backed snapshot store with UTF-8 support, a 1 MiB size limit, temporary-file replacement, rollback backup, and sync before replacement.
+- JUnit coverage for round-trip, invalid versions, malformed plans, restore behavior, file round-trip, missing files, invalid destinations, and size limits.
 
 ## Safety and integration boundary
 
