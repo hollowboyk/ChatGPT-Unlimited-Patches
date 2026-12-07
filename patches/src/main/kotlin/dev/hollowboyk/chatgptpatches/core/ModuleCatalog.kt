@@ -22,7 +22,7 @@ enum class PatchModule(
     GPTS("unlimited-gpts", "Unlimited GPTs", "GPT discovery and organization helpers for GPTs the account can access.", ImplementationStatus.PLANNED),
     MODEL_SWITCHER("unlimited-model-switcher", "Unlimited Model Switcher", "A model selector for models exposed by the installed client and authorized account.", ImplementationStatus.PLANNED),
     PROMPT("unlimited-prompt", "Unlimited Prompt", "Prompt templates, editing, and reusable prompt organization.", ImplementationStatus.IN_DEVELOPMENT),
-    TRANSLATOR("unlimited-translator", "Unlimited Translator", "Translation workflow helpers.", ImplementationStatus.PLANNED),
+    TRANSLATOR("unlimited-translator", "Unlimited Translator", "Translation workflow helpers.", ImplementationStatus.IN_DEVELOPMENT),
     PDF("unlimited-pdf", "Unlimited PDF", "PDF preparation and workflow helpers within supported file capabilities.", ImplementationStatus.PLANNED),
     WEB("unlimited-web", "Unlimited Web", "Web research workflow helpers using supported browsing capabilities.", ImplementationStatus.PLANNED),
     BACKUP("unlimited-backup", "Unlimited Backup", "User-initiated export and backup helpers with clear privacy controls.", ImplementationStatus.IN_DEVELOPMENT)
