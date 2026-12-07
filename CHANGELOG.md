@@ -1,3 +1,11 @@
+## [1.0.0-dev.15](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.14...v1.0.0-dev.15) (2026-12-07)
+
+### ✨ New Features
+
+* **web:** add file-backed source catalog store ([097c594](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/097c5943420d44dd8b1db15a7485ac1d71107422))
+* **web:** add versioned source catalog persistence ([5ef4423](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/5ef4423a1bcf673c6a33672e8c47aa29e03db666))
+* **web:** improve source catalog validation and management ([01a9025](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/01a90253b00d24ed31d2de911a721411812dd647))
+
 ## [1.0.0-dev.14](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.13...v1.0.0-dev.14) (2026-12-07)
 
 ### ✨ New Features
