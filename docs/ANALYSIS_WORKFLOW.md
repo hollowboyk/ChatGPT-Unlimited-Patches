@@ -58,3 +58,5 @@ The tool parses the DEX header and class/type/string tables; it does not decompi
 The DEX inventory also lists method IDs and reconstructs their owner/name/prototype signatures, for example `Lpkg/Screen;->open()V`. These entries come from the DEX method_ids table: they are references recorded by the DEX and must not be mistaken for a complete list of methods declared by that owner class.
 
 Use the output to narrow down candidate classes and names, then inspect the actual bytecode and call sites with JADX or baksmali. A method name alone is not a valid Morphe fingerprint. Fingerprints must be based on the exact target build and verified instruction patterns.
+
+The report distinguishes `method_references` (the DEX method_ids table) from `declared_methods` (methods associated with each class through its class_data_item). For declared methods it records the direct/virtual group, access flags, and whether a non-zero code offset exists. A non-zero code offset only indicates bytecode is present; it does not decode instructions or establish a safe patch point.
