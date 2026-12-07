@@ -38,7 +38,7 @@ This document defines the intended scope of the 14 planned modules. A roadmap en
 ## Current implementation notes
 
 - **Unlimited Prompt:** local catalog, custom templates, favorites, validated snapshots, and file-backed storage boundary exist; ChatGPT UI/Morphe integration and device verification remain pending.
-- **Unlimited Backup:** versioned local ZIP archive, SHA-256 integrity checks, strict path/size validation, and prompt-library export/restore exist; Android file-picker and device integration remain pending.
+- **Unlimited Backup:** versioned local ZIP archive, SHA-256 integrity checks, strict path/size validation, prompt-library export/restore, and file-backed atomic storage exist; Android file-picker and device integration remain pending.
 - **Unlimited Translator:** language-tag/request validation and lossless Unicode-safe text chunking exist; no translation engine/provider or ChatGPT integration is included yet.
 
 ## Status model
