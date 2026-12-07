@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      MORPHE_GPR_TOKEN: ${{ secrets.MORPHE_GPR_TOKEN }}
+      MORPHE_GPR_USER: ${{ secrets.MORPHE_GPR_USER || github.actor }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
