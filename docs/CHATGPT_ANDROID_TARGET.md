@@ -3,25 +3,29 @@
 ## Candidate target supplied by the project maintainer
 
 - App: ChatGPT for Android
-- Android application ID: `com.openai.chatgpt`
-- Version name: `1.2026.335`
-- Version code/build: `2633521`
-- Reported publication date: 2026-12-05
-- Status: candidate baseline; exact APK artifact not yet inspected in this repository.
+- Android application ID (from APKMirror bundle metadata): `com.openai.chatgpt`
+- Version name (from APKMirror bundle metadata): `1.2026.335`
+- Version code (from APKMirror bundle metadata): `2633517`
+- APKMirror bundle post date: `2026-12-04 10:49:21`
+- Package format supplied: `.apkm` bundle containing `base.apk` and configuration splits.
+- Variant: arm64-v8a + armeabi-v7a, 480/640 dpi, Android 7.1+
+- Minimum API declared by bundle metadata: `25`
+- Status: artifact received; static inspection started. Morphe compatibility is not yet verified.
 
-## Important verification notes
+## Artifact inspection
 
-The maintainer confirmed that 1.2026.335 is the version currently installed and intended as the initial target.
-Public APK catalogs do not all show the same newest package variant at the same time. The exact APK or split-APK set must therefore be supplied and inspected before fingerprints or a Morphe compatibility target are committed.
+- Bundle contains `base.apk` plus ABI, density, and language split APKs.
+- Base APK contains ten DEX files (`classes.dex` through `classes10.dex`).
+- Base APK SHA-256: `96115ced4aeb3c884e87bf44ae2d9eb10900e6861c5551d1b67d1ac7b0e0893f`.
+- Full APKM SHA-256: `8e9ecd4470e7335adca1b7a641aefd5304508a060b1a0421e674ddb945b20af6`.
+- DEX string inspection shows application namespaces including `com.openai.feature.conversations` and related feature packages. This is reconnaissance only, not proof of stable patch fingerprints.
 
-Before declaring this target supported, record and verify:
+## Remaining verification
 
-1. Exact APK/XAPK/APKM artifact and package manifest.
-2. Version name and version code from the artifact itself.
-3. Signing certificate fingerprint.
-4. Supported ABI and split configuration.
-5. Relevant DEX classes, methods, and stable fingerprints for the first feature.
-6. A successful Morphe build and a real patch/app launch test on this exact version.
+1. Inspect the APK manifest and signing certificate from the extracted APK set.
+2. Determine exact Morphe-compatible package/version metadata and supported patch API.
+3. Identify stable class/method fingerprints for a narrowly scoped first patch.
+4. Build the patch bundle and test installation and app launch against this exact APK set.
 
 ## Safety and compatibility
 
