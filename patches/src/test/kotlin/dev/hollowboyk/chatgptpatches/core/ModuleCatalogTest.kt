@@ -22,9 +22,13 @@ class ModuleCatalogTest {
     }
 
     @Test
-    fun promptModuleIsMarkedInDevelopment() {
+    fun promptAndBackupModulesAreMarkedInDevelopment() {
         val prompt = ModuleCatalog.findById("unlimited-prompt")
         assertNotNull(prompt)
         assertEquals(ImplementationStatus.IN_DEVELOPMENT, prompt?.implementationStatus)
+
+        val backup = ModuleCatalog.findById("unlimited-backup")
+        assertNotNull(backup)
+        assertEquals(ImplementationStatus.IN_DEVELOPMENT, backup?.implementationStatus)
     }
 }
