@@ -1,3 +1,16 @@
+## [1.0.0-dev.11](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.10...v1.0.0-dev.11) (2026-12-07)
+
+### ✨ New Features
+
+* **memory:** add validated snapshot persistence ([eeae2a4](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/eeae2a4112ffb76357a530f73d60dbb849f92fa9))
+* **memory:** add validated snapshot persistence ([b94fb7c](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/b94fb7c97fe9ad47bf19c33193226617be02347f))
+* **memory:** add validated snapshot persistence ([ab1244e](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/ab1244e07e4aa32450500be914047ba060e19555))
+* **memory:** support atomic note collection restore ([962d9ca](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/962d9ca75b038ee62fc81156dfe4ba841407e594))
+
+### 🐛 Bug Fixes
+
+* **test:** use secure temporary directory API ([bb0a1d8](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/bb0a1d88e26a9573595343313e531b37bef2627a))
+
 ## [1.0.0-dev.10](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.9...v1.0.0-dev.10) (2026-12-07)
 
 ### ✨ New Features
