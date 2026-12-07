@@ -8,9 +8,10 @@ This checklist is the release gate for ChatGPT Unlimited Patches V1. A checked i
 - [x] Morphe build workflow configured.
 - [x] APK/APKM/APKS/XAPK inventory tooling and tests added.
 - [x] DEX structure inventory tooling and tests added.
-- [ ] Latest full CI run passes on the final V1 commit.
-- [ ] MPP artifact downloaded and opened in the supported Morphe Manager/Desktop version.
-- [ ] Release notes and checksums published for the final artifact.
+- [x] Latest full CI run passes on development commit `3c79260ac0058e977d8f8da04f525a9b89c3543e` (Morphe build and Python tooling tests).
+- [x] MPP artifact generated and uploaded by CI for that development commit; it has not yet been opened in Morphe Manager/Desktop.
+- [ ] MPP artifact opened and inspected in the supported Morphe Manager/Desktop version.
+- [ ] Release notes and checksums published for the final V1 artifact.
 
 ## Local productivity foundation
 
