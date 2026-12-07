@@ -1,3 +1,10 @@
+## [1.0.0-dev.12](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.11...v1.0.0-dev.12) (2026-12-07)
+
+### ✨ New Features
+
+* **agent:** add validated plan snapshot persistence ([ec8d48d](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/ec8d48d426a11bd8a5f283e71cc67c3d6742dff8))
+* **agent:** add validated plan snapshot persistence ([d6239a8](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/d6239a87c3901375a8fab028177399238c133a2b))
+
 ## [1.0.0-dev.11](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.10...v1.0.0-dev.11) (2026-12-07)
 
 ### ✨ New Features
