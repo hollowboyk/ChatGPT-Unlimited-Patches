@@ -1,3 +1,16 @@
+## [1.0.0-dev.5](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-07)
+
+### ✨ New Features
+
+* add read-only DEX class inventory ([f9bf076](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/f9bf076005cb1642e5e41e7dd1e26d636d0e0f08))
+* inventory DEX method references and signatures ([89381a3](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/89381a3d9c76ed1cc52b5b417affcc9b5b5fc0d7))
+
+### 🐛 Bug Fixes
+
+* add bounded DEX 16-bit reader ([f3b0b42](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/f3b0b42f44ff396d85743a11c68f0ab0af302b14))
+* use escaped DEX magic and terminator bytes ([079df5e](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/079df5eb7d78f8c0ea7b4020fbde36dcbb94715b))
+* use escaped DEX magic and terminator bytes ([105da3b](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/105da3b1f2f825dbd519eec686e1af8c0de1e6a1))
+
 ## [1.0.0-dev.4](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-07)
 
 ### ✨ New Features
