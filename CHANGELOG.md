@@ -1,3 +1,14 @@
+## [1.0.0-dev.13](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.12...v1.0.0-dev.13) (2026-12-07)
+
+### ✨ New Features
+
+* **agent:** add file-backed plan snapshot persistence ([a22c10d](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/a22c10d3cc4a3793b794bc2dd80b7b0585c6be82))
+* **gpts:** add atomic file-backed directory store ([44fd43e](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/44fd43edb34f4e95498c50b033825d4dd4e88558))
+* **gpts:** add versioned directory persistence ([41de4ee](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/41de4ee7e2b1532f4c2650ad9513c1ae225c5c97))
+* **gpts:** support validated directory snapshots ([0c67ea4](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/0c67ea4d7300e9745ad5d9a6c458e6837498d567))
+* **research:** add file-backed brief store ([23ccdf4](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/23ccdf466784f690c16264c9827b1e85b0f59406))
+* **research:** add versioned brief persistence ([de0b96c](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/de0b96c61f0c483fd166f5061782d08b4c092aea))
+
 ## [1.0.0-dev.12](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.11...v1.0.0-dev.12) (2026-12-07)
 
 ### ✨ New Features
