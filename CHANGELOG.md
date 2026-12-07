@@ -1,3 +1,11 @@
+## [1.0.0-dev.17](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.16...v1.0.0-dev.17) (2026-12-07)
+
+### ✨ New Features
+
+* **files:** add atomic file-backed metadata store ([ce0c3ef](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/ce0c3ef0b10aa432653ad57bfba921e1690be9ac))
+* **files:** add local imported-file catalog ([3f7945a](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/3f7945a328fb8af97a185086932b9f727c3d8202))
+* **files:** add versioned catalog persistence ([0ed5671](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/0ed5671b2577fed0192aebc296952e7c724c8f48))
+
 ## [1.0.0-dev.16](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.15...v1.0.0-dev.16) (2026-12-07)
 
 ### ✨ New Features
