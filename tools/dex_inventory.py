@@ -61,6 +61,10 @@ def parse_dex(data: bytes, name: str = "classes.dex") -> dict:
     string_off = u32(data, 60, file_size)
     type_count = u32(data, 64, file_size)
     type_off = u32(data, 68, file_size)
+    proto_count = u32(data, 72, file_size)
+    proto_off = u32(data, 76, file_size)
+    method_count = u32(data, 88, file_size)
+    method_off = u32(data, 92, file_size)
     class_count = u32(data, 96, file_size)
     class_off = u32(data, 100, file_size)
 
@@ -72,6 +76,8 @@ def parse_dex(data: bytes, name: str = "classes.dex") -> dict:
 
     check_table(string_off, string_count, 4, "string_ids")
     check_table(type_off, type_count, 4, "type_ids")
+    check_table(proto_off, proto_count, 12, "proto_ids")
+    check_table(method_off, method_count, 8, "method_ids")
     check_table(class_off, class_count, 32, "class_defs")
 
     string_offsets = [
@@ -106,17 +112,57 @@ def parse_dex(data: bytes, name: str = "classes.dex") -> dict:
             raise DexFormatError(f"Invalid class descriptor: {descriptor!r}")
         classes.append(descriptor)
 
+    def get_type(index: int) -> str:
+        if index >= len(type_descriptors):
+            raise DexFormatError("Reference to a missing type_id")
+        return get_string(type_descriptors[index])
+
+    method_references = []
+    for index in range(method_count):
+        entry = method_off + index * 8
+        owner_index = u16(data, entry, file_size)
+        proto_index = u16(data, entry + 2, file_size)
+        name_index = u32(data, entry + 4, file_size)
+        if owner_index >= len(type_descriptors):
+            raise DexFormatError("method_id references a missing owner type")
+        if proto_index >= proto_count:
+            raise DexFormatError("method_id references a missing proto_id")
+        method_name = get_string(name_index)
+        proto_entry = proto_off + proto_index * 12
+        return_type_index = u32(data, proto_entry + 4, file_size)
+        parameters_off = u32(data, proto_entry + 8, file_size)
+        parameter_types = []
+        if parameters_off:
+            parameter_count = u32(data, parameters_off, file_size)
+            if parameters_off + 4 + parameter_count * 2 > file_size:
+                raise DexFormatError("Invalid proto parameter type_list")
+            parameter_types = [
+                get_type(u16(data, parameters_off + 4 + item * 2, file_size))
+                for item in range(parameter_count)
+            ]
+        owner = get_type(owner_index)
+        return_type = get_type(return_type_index)
+        signature = f"{owner}->{method_name}({''.join(parameter_types)}){return_type}"
+        method_references.append({
+            "owner": owner,
+            "name": method_name,
+            "signature": signature,
+        })
+
     package_counts = Counter(
         descriptor[1:-1].rsplit("/", 1)[0].replace("/", ".")
         if "/" in descriptor[1:-1] else "(default)"
         for descriptor in classes
     )
+    method_references.sort(key=lambda item: item["signature"])
     return {
         "name": name,
         "dex_version": version,
         "class_count": len(classes),
         "classes": sorted(classes),
         "package_counts": dict(sorted(package_counts.items())),
+        "method_id_count": len(method_references),
+        "method_references": method_references,
     }
 
 
@@ -170,7 +216,8 @@ def main() -> int:
         "dex_files": parsed,
         "notes": [
             "Read-only static inventory; no code is modified or executed.",
-            "Class names are evidence for navigation, not proof of patch compatibility.",
+            "Method IDs are DEX references and are not guaranteed to be methods declared by the listed class.",
+            "Class and method names are navigation evidence, not proof of patch compatibility.",
             "Inspect candidate methods and build fingerprints from the exact target APK.",
         ],
     }
