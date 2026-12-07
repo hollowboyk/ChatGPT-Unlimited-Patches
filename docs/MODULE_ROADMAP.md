@@ -41,6 +41,11 @@ This document defines the intended scope of the 14 planned modules. A roadmap en
 - **Unlimited Backup:** versioned local ZIP archive, SHA-256 integrity checks, strict path/size validation, prompt-library export/restore, and file-backed atomic storage exist; Android file-picker and device integration remain pending.
 - **Unlimited Translator:** language-tag/request validation and lossless Unicode-safe text chunking exist; no translation engine/provider or ChatGPT integration is included yet.
 
+- **Unlimited Research:** structured local brief builder and prompt rendering exist; no search engine or app integration.
+- **Unlimited Code:** language-aware task prompt builder with validation exists; no code execution runtime or app integration.
+- **Unlimited Files:** user-selected file import policy validates type, size, and safe display name; no Android picker or upload integration.
+- **Unlimited PDF:** bounded header/end-marker preflight exists; no PDF parser, renderer, OCR, or app integration.
+
 ## Status model
 
 - PLANNED: scoped but not implemented.
