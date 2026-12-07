@@ -1,3 +1,11 @@
+## [1.0.0-dev.16](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.15...v1.0.0-dev.16) (2026-12-07)
+
+### ✨ New Features
+
+* **translator:** add file-backed preferences store ([38353df](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/38353dfd89673362a77725786462a22d8e9ec7f4))
+* **translator:** add language preferences and favorites ([565a311](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/565a311fd5a3bc9796ff9380619949767896f2ce))
+* **translator:** persist language preferences ([5665809](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/566580918081022d6f89d6677beda56e71005905))
+
 ## [1.0.0-dev.15](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.14...v1.0.0-dev.15) (2026-12-07)
 
 ### ✨ New Features
