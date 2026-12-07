@@ -2,13 +2,15 @@
 
 ## Purpose
 
-Define a maintainable architecture for the 14 planned modules before writing ChatGPT-specific bytecode hooks. This is a design document, not a claim that any module is implemented.
+Define a maintainable architecture for the 14 planned modules and keep local utilities separate from app-specific bytecode hooks. This document records the current implementation boundary; it does not claim that all modules are complete.
 
 ## Repository layers
 
-### 1. Patch entry points
+### 1. Morphe patch entry points
 
 Each independently selectable user feature should have its own Morphe patch entry point and stable patch identifier. Keep patch names, descriptions, options, and compatibility declarations explicit.
+
+The repository currently retains the official template example, but does not yet include a ChatGPT-specific patch entry point backed by a verified target-app fingerprint. A successful bundle build therefore proves packaging/compilation, not that a ChatGPT feature is modified.
 
 ### 2. Shared core
 
@@ -31,7 +33,9 @@ Prefer the least invasive patch type:
 
 ### 4. Local utilities and privacy
 
-Features such as prompt templates, translation text preparation, PDF organization, and user-triggered exports should prefer local processing where practical. Every export must be explicit, user initiated, and limited to information the user can legitimately access.
+Features such as prompt templates, translation text preparation, PDF preflight, and user-triggered exports should prefer local processing where practical. Every export must be explicit, user initiated, and limited to information the user can legitimately access.
+
+The prompt library has a file-backed snapshot store and tests for UTF-8 round-tripping, bounded size, restart/restore, and invalid snapshot handling. The caller must supply an appropriate private destination. The repository does not yet provide a ChatGPT Android runtime adapter that obtains the target app's private storage location.
 
 ## Module grouping
 
@@ -45,7 +49,7 @@ Features such as prompt templates, translation text preparation, PDF organizatio
 ## Implementation order
 
 1. **Foundation:** verify the Morphe template build and document toolchain versions.
-2. **Low-risk local utility:** implement a prompt-template helper that does not hook ChatGPT internals.
+2. **Local utilities:** implement and test platform-neutral helpers.
 3. **APK reconnaissance:** inspect the exact target bundle and record manifest, certificate, DEX inventory, and hashes.
 4. **First app integration:** choose one narrowly scoped, reversible UI/workflow enhancement based on a verified fingerprint.
 5. **Test and release:** build the MPP, validate fingerprints, patch a clean copy, install, launch, and run regression checks.
@@ -71,4 +75,6 @@ This project is an independent client customization project. It must not:
 
 ## Current state
 
-The module catalog, roadmap, local prompt catalog/library, versioned snapshot codec, platform-neutral persistence boundary, file-backed snapshot store, a bounded ZIP backup archive codec with SHA-256 validation, translation request validation and Unicode-safe chunking, structured research/code prompt builders, user-selected file import validation, bounded PDF preflight checks, image prompt preparation, voice transcript normalization, local user-authored memory notes, agent plan rendering, accessible GPT directory organization, account-visible model selection, safe web source organization, and automated tests exist. The file-backed store accepts a caller-supplied destination and must be given an app-private path by a future Android integration. Morphe patch conventions and the distinction between APK-build-time resource APIs and installed-app runtime storage have been documented in [MORPHE_INTEGRATION_STATUS.md](MORPHE_INTEGRATION_STATUS.md). No Android UI/storage adapter, ChatGPT-specific patch entry point, or verified APK fingerprint has been implemented yet.
+The repository contains a module catalog, roadmap, platform-neutral local foundations for all 14 modules, Kotlin unit tests, a prompt catalog/library with versioned snapshots and a file-backed store, a bounded ZIP backup codec with SHA-256 validation, translation request validation and Unicode-safe chunking, structured research/code prompt builders, user-selected file import validation, bounded PDF preflight checks, image prompt preparation, voice transcript normalization, local user-authored memory notes, agent plan rendering, accessible GPT directory organization, account-visible model selection, safe web source organization, APK/DEX inventory tools, and automated workflows.
+
+The next blocking milestone is authorized target-APK reconnaissance followed by a first narrow ChatGPT-specific Morphe patch based on an observed and tested fingerprint. No Android UI/storage adapter or device-verified ChatGPT integration is currently included.
