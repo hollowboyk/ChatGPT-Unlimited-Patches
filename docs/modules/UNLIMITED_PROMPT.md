@@ -15,7 +15,8 @@ The first milestone is a local Kotlin prompt catalog and in-memory library manag
 - Built-in templates are protected from deletion.
 - Custom template IDs must use the `custom-` prefix.
 - Export and restore of custom templates and favorites through a versioned snapshot.
-- A dependency-free text codec based on Java Properties, with validation for malformed or unsupported snapshots.
+- A dependency-free text codec based on Java Properties, rejecting unsupported versions, malformed fields, duplicate custom IDs, invalid custom IDs, blank required values, and duplicate/blank favorites.
+- Atomic restore validation: unknown favorite references or collisions with built-in IDs are rejected without partially changing the current library.
 
 ## Current capabilities
 
