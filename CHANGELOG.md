@@ -1,3 +1,13 @@
+## [1.0.0-dev.4](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-07)
+
+### ✨ New Features
+
+* report APK metadata and validate nested APKs ([d1849f8](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/d1849f8a3b73b7531c9df788af4d30c6bef38658))
+
+### 🐛 Bug Fixes
+
+* import APK inventory module in unit tests ([58d005e](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/58d005eec2476a676fc852b5f2370bbf6b6959a9))
+
 ## [1.0.0-dev.3](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-07)
 
 ### ✨ New Features
