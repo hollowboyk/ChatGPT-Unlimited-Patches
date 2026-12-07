@@ -1,3 +1,9 @@
+## [1.0.0-dev.9](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-07)
+
+### ✨ New Features
+
+* **prompt:** add private file snapshot store ([b5b437d](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/b5b437d5e74d72a8153af32d90545b0395a53e3f))
+
 ## [1.0.0-dev.8](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-07)
 
 ### ✨ New Features
