@@ -48,7 +48,7 @@ data class PromptTemplate(
     }
 
     private companion object {
-        val PLACEHOLDER_PATTERN = Regex("""\\{\\{([A-Za-z][A-Za-z0-9_]*)}}""")
+        val PLACEHOLDER_PATTERN = Regex("""\{\{([A-Za-z][A-Za-z0-9_]*)}}""")
     }
 }
 
