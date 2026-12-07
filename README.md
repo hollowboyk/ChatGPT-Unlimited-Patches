@@ -1,12 +1,12 @@
 # ChatGPT Unlimited Patches
 
-A community project exploring modular patches for the ChatGPT Android client, with compatibility goals for Morphe.
+A community project exploring modular patches and local productivity tools for the ChatGPT Android client, with compatibility goals for Morphe.
 
 > **Important:** This project does not unlock paid subscriptions, bypass account entitlements, defeat server-side limits, or provide unauthorized access to OpenAI services. A patch can only expose functionality the signed-in account and service are already authorized to use.
 
-## V1 roadmap
+## V1 modules
 
-The planned modules are:
+The V1 roadmap contains 14 modules:
 
 1. Unlimited Research
 2. Unlimited Images
@@ -23,27 +23,49 @@ The planned modules are:
 13. Unlimited Web
 14. Unlimited Backup
 
-The Model Switcher aims to present models supported by the installed client and account. It cannot grant access to models that the account or service does not authorize.
+The Model Switcher is limited to models exposed by the installed client and authorized account. It cannot grant access to models the account or service does not authorize.
 
-## Project status
+## Current implementation status
 
-**Initial setup and architecture.** These module names describe the roadmap; they are not a claim that the features are already implemented. Compatibility must be tested against specific ChatGPT Android app versions and Morphe releases.
+The repository now contains:
+- A Kotlin module catalog and documented acceptance criteria for all 14 modules.
+- Local, platform-neutral foundations for each module, with unit tests.
+- A prompt-template catalog, custom prompt library, favorites, versioned snapshots, and file-backed snapshot storage.
+- A versioned ZIP backup format with SHA-256 integrity checks, path allowlisting, and bounded sizes.
+- APK/APKM/APKS/XAPK and DEX inventory tools with Python tests.
+- GitHub Actions workflows for Kotlin/Morphe builds and Python tooling tests.
+
+These foundations are **not equivalent to 14 finished ChatGPT patches**. No ChatGPT-specific Morphe entry point or verified target-app fingerprint is currently included. The modules still need their appropriate service/client integrations and target-device validation.
+
+## Build
+
+The CI build uses the repository's pinned Gradle/Morphe toolchain. To build locally:
+
+```bash
+./gradlew --no-daemon buildAndroid
+```
+
+The generated Morphe patch bundle is placed under `patches/build/libs/`. CI also publishes a temporary workflow artifact for inspection; a workflow artifact is not the same as a signed, versioned public release.
+
+## Compatibility and validation
+
+Before claiming support for a ChatGPT Android version, record the exact APK/APKM version, package, ABI, certificate metadata, and hashes. Inspect the DEX/resources, use only evidence-backed fingerprints, patch a clean input, and test installation, launch, sign-in, core chat, and the affected feature on a device.
+
+See:
+- [V1 acceptance checklist](docs/V1_ACCEPTANCE_CHECKLIST.md)
+- [Module roadmap](docs/MODULE_ROADMAP.md)
+- [Implementation architecture](docs/IMPLEMENTATION_ARCHITECTURE.md)
+- [Morphe integration status](docs/MORPHE_INTEGRATION_STATUS.md)
+- [APK and DEX analysis workflow](docs/ANALYSIS_WORKFLOW.md)
 
 ## Development principles
 
-- Keep modules independent and clearly scoped.
-- Prefer local functionality where practical.
-- Use legitimate, user-authorized services and APIs where network features are necessary.
-- Do not collect credentials, session tokens, or private account data.
-- Document compatibility, limitations, and risks for every patch.
-
-## Morphe compatibility
-
-This repository is intended to use the Morphe patches template and toolchain. Build and installation instructions will be documented after the initial build configuration is validated.
-
-## Contributing
-
-Contributions should include a clear description, supported app version, test notes, and known limitations. Do not submit secrets, access tokens, private account data, or code intended to bypass paid access controls.
+- Keep modules independently scoped and testable.
+- Prefer local processing where practical.
+- Use legitimate, user-authorized services and APIs for network features.
+- Never collect credentials, session tokens, or private account data.
+- Treat server-side limits and entitlements as authoritative.
+- Do not claim a module is complete until its acceptance evidence exists.
 
 ## Disclaimer
 
