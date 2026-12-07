@@ -1,49 +1,37 @@
 # ChatGPT Unlimited Patches
 
-A community project exploring modular patches for the ChatGPT Android client, with compatibility goals for Morphe.
+A community project for modular, user-controlled patches to the ChatGPT Android client, with compatibility goals for Morphe.
 
-> **Important:** This project does not unlock paid subscriptions, bypass account entitlements, defeat server-side limits, or provide unauthorized access to OpenAI services. A patch can only expose functionality the signed-in account and service are already authorized to use.
+> **Important:** This project does not unlock paid subscriptions, bypass account entitlements, defeat server-side limits, or provide unauthorized access to OpenAI services. A patch can only expose or improve workflows the signed-in account and service are already authorized to use.
 
-## V1 roadmap
+## V1 modules
 
-The planned modules are:
+The V1 scope contains 14 modules: Unlimited Research, Unlimited Images, Unlimited Voice, Unlimited Code, Unlimited Files, Unlimited Memory, Unlimited Agent, Unlimited GPTs, Unlimited Model Switcher, Unlimited Prompt, Unlimited Translator, Unlimited PDF, Unlimited Web, and Unlimited Backup.
 
-1. Unlimited Research
-2. Unlimited Images
-3. Unlimited Voice
-4. Unlimited Code
-5. Unlimited Files
-6. Unlimited Memory
-7. Unlimited Agent
-8. Unlimited GPTs
-9. Unlimited Model Switcher
-10. Unlimited Prompt
-11. Unlimited Translator
-12. Unlimited PDF
-13. Unlimited Web
-14. Unlimited Backup
+Their exact responsibilities and implementation status are tracked in [modules/modules.json](modules/modules.json). The module names are a roadmap, not a claim that every feature is already implemented.
 
-The Model Switcher aims to present models supported by the installed client and account. It cannot grant access to models that the account or service does not authorize.
+## Current status
 
-## Project status
+The repository contains the Morphe build template, project metadata, the V1 module manifest, policy validation, and a CI workflow for manifest and build checks. The feature patches still require verified ChatGPT class/method fingerprints and real-device compatibility tests. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
-**Initial setup and architecture.** These module names describe the roadmap; they are not a claim that the features are already implemented. Compatibility must be tested against specific ChatGPT Android app versions and Morphe releases.
+## Development
+
+- Morphe settings plugin: 2.1.2
+- Morphe patcher: 2.8.2
+- Reference target: ChatGPT Android package `com.openai.chatgpt`; planned reference build 1.2026.335 (versionCode 2633517), not yet device-validated.
+- Run manifest validation: `node tools/validate-v1.mjs`
+- Build patch bundle: `./gradlew :patches:buildAndroid --no-daemon`
+
+See [architecture](docs/ARCHITECTURE.md), [test plan](docs/TEST_PLAN.md), and [release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Development principles
 
-- Keep modules independent and clearly scoped.
+- Keep modules independent, scoped, and testable.
 - Prefer local functionality where practical.
 - Use legitimate, user-authorized services and APIs where network features are necessary.
 - Do not collect credentials, session tokens, or private account data.
 - Document compatibility, limitations, and risks for every patch.
-
-## Morphe compatibility
-
-This repository is intended to use the Morphe patches template and toolchain. Build and installation instructions will be documented after the initial build configuration is validated.
-
-## Contributing
-
-Contributions should include a clear description, supported app version, test notes, and known limitations. Do not submit secrets, access tokens, private account data, or code intended to bypass paid access controls.
+- Never mark a module implemented or tested without code and evidence.
 
 ## Disclaimer
 
