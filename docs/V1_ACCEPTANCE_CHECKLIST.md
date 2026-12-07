@@ -44,7 +44,8 @@ Every module below must have a documented scope, real implementation, tests, a M
 - [ ] Unlimited GPTs: authorized discovery and ChatGPT UI integration.
 - [x] Unlimited Model Switcher: selector restricted to supplied enabled model options.
 - [ ] Unlimited Model Switcher: client-visible model discovery and target-app integration.
-- [ ] Unlimited Prompt.
+- [x] Unlimited Prompt: local template catalog, search, placeholder validation, custom prompt library, favorites, versioned snapshot codec, and persistence abstraction implemented.
+- [ ] Unlimited Prompt: Android storage adapter, Morphe entry point, and on-device integration verified.
 - [x] Unlimited Translator: language validation and bounded lossless text chunking implemented.
 - [ ] Unlimited Translator: authorized translation provider and target-app integration tested.
 - [x] Unlimited PDF: bounded PDF header/end-marker preflight implemented.
