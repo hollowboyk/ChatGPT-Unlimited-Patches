@@ -25,6 +25,12 @@ def u32(data: bytes, offset: int, limit: int) -> int:
     return struct.unpack_from("<I", data, offset)[0]
 
 
+def u16(data: bytes, offset: int, limit: int) -> int:
+    if offset < 0 or offset + 2 > limit:
+        raise DexFormatError("DEX table points outside the file")
+    return struct.unpack_from("<H", data, offset)[0]
+
+
 def read_uleb128(data: bytes, offset: int, limit: int) -> tuple[int, int]:
     value = 0
     shift = 0
