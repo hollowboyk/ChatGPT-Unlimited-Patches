@@ -30,6 +30,11 @@ This document defines the intended scope of the 14 planned modules. A roadmap en
 | unlimited-web | Unlimited Web | Organize supported web research workflows. | Cannot bypass browsing availability or restrictions. |
 | unlimited-backup | Unlimited Backup | User-triggered export/backup of data the user can access. | No hidden extraction of credentials or private app data. |
 
+## Current implementation notes
+
+- **Unlimited Prompt:** local catalog, custom templates, favorites, validated snapshots, and a file-backed storage boundary exist. ChatGPT UI/Morphe integration and on-device verification are still pending.
+- **Unlimited Backup:** a versioned local ZIP archive codec with SHA-256 validation, path allowlisting, and size limits exists. Android file-picker integration and restore wiring are still pending.
+
 ## Status model
 
 - PLANNED: scoped but not implemented.
