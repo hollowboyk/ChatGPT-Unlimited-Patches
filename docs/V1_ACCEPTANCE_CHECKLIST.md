@@ -36,7 +36,8 @@ Every module below must have a documented scope, real implementation, tests, a M
 - [ ] Unlimited GPTs.
 - [ ] Unlimited Model Switcher.
 - [ ] Unlimited Prompt.
-- [ ] Unlimited Translator.
+- [x] Unlimited Translator: language validation and bounded lossless text chunking implemented.
+- [ ] Unlimited Translator: authorized translation provider and target-app integration tested.
 - [ ] Unlimited PDF.
 - [ ] Unlimited Web.
 - [x] Unlimited Backup: local versioned archive codec, integrity validation, path allowlisting, and size limits implemented.
