@@ -26,11 +26,14 @@ This checklist is the release gate for ChatGPT Unlimited Patches V1. A checked i
 
 Every module below must have a documented scope, real implementation, tests, a Morphe patch entry point where applicable, and target-app evidence before it can be called complete.
 
-- [ ] Unlimited Research.
+- [x] Unlimited Research: structured brief builder and prompt rendering implemented.
+- [ ] Unlimited Research: authorized search integration and target-app validation.
 - [ ] Unlimited Images.
 - [ ] Unlimited Voice.
-- [ ] Unlimited Code.
-- [ ] Unlimited Files.
+- [x] Unlimited Code: validated language-aware code task prompt builder implemented.
+- [ ] Unlimited Code: ChatGPT workflow integration and target-app validation.
+- [x] Unlimited Files: user-selected file type, size, and display-name policy implemented.
+- [ ] Unlimited Files: Android picker/content resolver and upload integration.
 - [ ] Unlimited Memory.
 - [ ] Unlimited Agent.
 - [ ] Unlimited GPTs.
@@ -38,7 +41,8 @@ Every module below must have a documented scope, real implementation, tests, a M
 - [ ] Unlimited Prompt.
 - [x] Unlimited Translator: language validation and bounded lossless text chunking implemented.
 - [ ] Unlimited Translator: authorized translation provider and target-app integration tested.
-- [ ] Unlimited PDF.
+- [x] Unlimited PDF: bounded PDF header/end-marker preflight implemented.
+- [ ] Unlimited PDF: actual PDF parsing and ChatGPT attachment integration.
 - [ ] Unlimited Web.
 - [x] Unlimited Backup: local versioned archive codec, integrity validation, path allowlisting, and size limits implemented.
 - [ ] Unlimited Backup: Android export picker, restore integration, and on-device validation.
