@@ -1,3 +1,15 @@
+## [1.0.0-dev.3](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-07)
+
+### ✨ New Features
+
+* **prompt:** add platform-neutral persistence boundary ([ba1fa2d](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/ba1fa2dc9482aefb14f6374042fd7708ab7689a7))
+* **prompt:** add snapshot restore support ([e841848](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/e84184823e026fd609f5b58fc6fae8123369ff2d))
+* **prompt:** add versioned library snapshot codec ([bd37ba7](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/bd37ba756fdbfab164febb5b21b275a3361d415f))
+
+### 🐛 Bug Fixes
+
+* **prompt:** reject invalid snapshot entries ([faf17d7](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/faf17d7ac9394c9cc4ae5d74f3469602bac8d24f))
+
 ## [1.0.0-dev.2](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-07)
 
 ### ✨ New Features
