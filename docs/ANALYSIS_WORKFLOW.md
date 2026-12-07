@@ -52,3 +52,9 @@ python3 tools/dex_inventory.py base.apk --output dex-inventory.json
 ```
 
 The tool parses the DEX header and class/type/string tables; it does not decompile methods, infer patch points, or modify the input. Use JADX or baksmali next to inspect the exact candidate methods and their instructions. Treat class names as navigation evidence only. The Python CI workflow runs synthetic fixtures and does not certify compatibility with the ChatGPT APK.
+
+## DEX method-reference inventory
+
+The DEX inventory also lists method IDs and reconstructs their owner/name/prototype signatures, for example `Lpkg/Screen;->open()V`. These entries come from the DEX method_ids table: they are references recorded by the DEX and must not be mistaken for a complete list of methods declared by that owner class.
+
+Use the output to narrow down candidate classes and names, then inspect the actual bytecode and call sites with JADX or baksmali. A method name alone is not a valid Morphe fingerprint. Fingerprints must be based on the exact target build and verified instruction patterns.
