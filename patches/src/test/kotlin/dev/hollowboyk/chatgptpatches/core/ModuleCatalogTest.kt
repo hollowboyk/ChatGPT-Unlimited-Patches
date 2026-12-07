@@ -22,7 +22,7 @@ class ModuleCatalogTest {
     }
 
     @Test
-    fun promptBackupAndTranslatorModulesAreMarkedInDevelopment() {
+    fun implementedLocalFoundationsAreMarkedInDevelopment() {
         val prompt = ModuleCatalog.findById("unlimited-prompt")
         assertNotNull(prompt)
         assertEquals(ImplementationStatus.IN_DEVELOPMENT, prompt?.implementationStatus)
@@ -34,5 +34,11 @@ class ModuleCatalogTest {
         val translator = ModuleCatalog.findById("unlimited-translator")
         assertNotNull(translator)
         assertEquals(ImplementationStatus.IN_DEVELOPMENT, translator?.implementationStatus)
+
+        listOf("unlimited-research", "unlimited-code", "unlimited-files", "unlimited-pdf").forEach { id ->
+            val module = ModuleCatalog.findById(id)
+            assertNotNull(module)
+            assertEquals(ImplementationStatus.IN_DEVELOPMENT, module?.implementationStatus)
+        }
     }
 }
