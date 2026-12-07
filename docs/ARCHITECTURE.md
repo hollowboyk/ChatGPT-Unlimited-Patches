@@ -42,6 +42,13 @@ The exact package and source layout will follow the APIs supported by the select
 - Keep backups under user control and document exactly what is included.
 - Do not implement bypasses for subscriptions, payment, quotas, or server-side authorization.
 
+## Implemented foundations
+
+- Unlimited Prompt has a local prompt catalog/library, validated snapshots, and a file-backed storage boundary.
+- Unlimited Backup has a bounded, versioned ZIP archive codec with per-item SHA-256 checks and strict entry validation. It only processes data explicitly supplied by a caller.
+
+These foundations are not substitutes for Android UI integration or target-app testing.
+
 ## Release status
 
 All modules are roadmap items until their code, build, and compatibility tests exist. Do not describe a planned module as implemented or unlimited until it has been validated.

@@ -1,0 +1,46 @@
+name: Build Morphe patches
+
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    name: Compile patch bundle
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      MORPHE_GPR_TOKEN: ${{ secrets.MORPHE_GPR_TOKEN }}
+      MORPHE_GPR_USER: ${{ secrets.MORPHE_GPR_USER || github.actor }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Android patch bundle
+        run: ./gradlew --no-daemon buildAndroid
+
+      - name: Upload MPP artifact
+        uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: chatgpt-unlimited-patches-mpp
+          path: patches/build/libs/*.mpp
+          if-no-files-found: warn
