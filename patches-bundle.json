@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-07T16:14:17",
-  "description": "## [1.0.0-dev.7](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-07)\n\n### 🐛 Bug Fixes\n\n* ignore blank Morphe package credentials ([9407c93](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/9407c935d2ac6d1f436eeb3760f7c9c85fe19a6a))",
-  "download_url": "https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/releases/download/v1.0.0-dev.7/patches-1.0.0-dev.7.mpp",
+  "created_at": "2026-12-07T16:18:42",
+  "description": "## [1.0.0-dev.8](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-07)\n\n### ✨ New Features\n\n* expose prompt template placeholder requirements ([4e7d029](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/4e7d02993898ea36cc692251c8b3ad2c2cd1443e))\n* **prompt:** add complete-template rendering guard ([ad2804d](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/ad2804d32d92254cb6c91d9538798f112b712007))\n\n### 🐛 Bug Fixes\n\n* correct prompt placeholder matching pattern ([7a4ad9f](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/7a4ad9fbccbec943e2a69a1c69a8a93070138ed2))",
+  "download_url": "https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/releases/download/v1.0.0-dev.8/patches-1.0.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.7"
+  "version": "1.0.0-dev.8"
 }
