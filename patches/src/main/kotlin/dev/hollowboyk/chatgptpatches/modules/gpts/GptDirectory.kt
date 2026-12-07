@@ -26,9 +26,27 @@ class GptDirectory {
     }
     fun favorites(): List<GptEntry> = entries.values.filter { it.id in favorites }
 
+    fun snapshot(): GptDirectorySnapshot = GptDirectorySnapshot(entries.values.toList(), favorites.toSet())
+
+    /** Replaces the directory only when every entry and favorite is valid. */
+    fun restoreSnapshot(snapshot: GptDirectorySnapshot): Boolean {
+        val candidate = GptDirectory()
+        if (snapshot.entries.size > MAX_ENTRIES) return false
+        if (snapshot.entries.any { !candidate.add(it) }) return false
+        if (snapshot.favoriteIds.any { it !in snapshot.entries.map(GptEntry::id).toSet() }) return false
+        candidate.favorites.addAll(snapshot.favoriteIds)
+        entries.clear()
+        entries.putAll(candidate.entries)
+        favorites.clear()
+        favorites.addAll(candidate.favorites)
+        return true
+    }
+
     private fun valid(entry: GptEntry): Boolean =
         entry.id.matches(Regex("[A-Za-z0-9._-]{1,100}")) &&
             entry.name.isNotBlank() && entry.name.length <= 160 &&
             entry.description.length <= 2_000 &&
             (entry.sourceUrl == null || entry.sourceUrl.startsWith("https://"))
+
+    companion object { const val MAX_ENTRIES = 500 }
 }
