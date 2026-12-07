@@ -29,6 +29,18 @@ class MemoryNoteCollection {
     }
     fun all(): List<MemoryNote> = notes.values.map { it.copy(tags = it.tags.toSet()) }
 
+    /** Replaces all notes only when the complete incoming collection is valid. */
+    fun replaceWith(replacement: List<MemoryNote>): Boolean {
+        val candidate = LinkedHashMap<String, MemoryNote>()
+        replacement.forEach { note ->
+            if (!isValid(note) || candidate.containsKey(note.id)) return false
+            candidate[note.id] = note.copy(tags = note.tags.toSet())
+        }
+        notes.clear()
+        notes.putAll(candidate)
+        return true
+    }
+
     private fun isValid(note: MemoryNote): Boolean =
         note.id.matches(Regex("[A-Za-z0-9._-]{1,80}")) &&
             note.title.isNotBlank() && note.title.length <= 160 &&
