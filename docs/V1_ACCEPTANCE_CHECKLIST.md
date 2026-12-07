@@ -39,7 +39,8 @@ Every module below must have a documented scope, real implementation, tests, a M
 - [ ] Unlimited Translator.
 - [ ] Unlimited PDF.
 - [ ] Unlimited Web.
-- [ ] Unlimited Backup.
+- [x] Unlimited Backup: local versioned archive codec, integrity validation, path allowlisting, and size limits implemented.
+- [ ] Unlimited Backup: Android export picker, restore integration, and on-device validation.
 
 ## Target app and device validation
 
@@ -57,6 +58,7 @@ Every module below must have a documented scope, real implementation, tests, a M
 
 - [x] Project scope explicitly excludes entitlement, quota, authentication, and server-control bypasses.
 - [x] No credential extraction or hidden data collection is permitted.
+- [x] Backup codec only serializes explicitly supplied user-owned data; it does not scan private app storage.
 - [ ] Every export is explicit and limited to user-accessible data.
 - [ ] Privacy behavior and permissions documented for every module.
 - [ ] README and release description make no unsupported unlimited-access claims.
