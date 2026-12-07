@@ -21,7 +21,7 @@ The first milestone is a local Kotlin prompt catalog and in-memory library manag
 
 ## Current capabilities
 
-Use `PromptCatalog.all`, `findById`, `byCategory`, and `search` to access built-in templates. Use `PromptTemplate.placeholderKeys()` to discover the fields required by a template, `missingPlaceholderKeys(values)` to identify fields that are empty or absent, and `render(values)` to fill supplied placeholders.
+Use `PromptCatalog.all`, `findById`, `byCategory`, and `search` to access built-in templates. Use `PromptTemplate.placeholderKeys()` to discover the fields required by a template, `missingPlaceholderKeys(values)` to identify fields that are empty or absent, and `render(values)` to fill supplied placeholders. Use `renderIfComplete(values)` when the caller must not proceed until every required field has a non-blank value; it returns `null` until the template is complete.
 
 Use `PromptLibrary` to combine built-in and custom templates, search the library, manage favorites, and perform custom-template CRUD operations. Call `snapshot()` to export its user data and `restoreSnapshot(snapshot)` to validate and restore it.
 
