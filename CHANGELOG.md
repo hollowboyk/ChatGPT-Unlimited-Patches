@@ -1,3 +1,14 @@
+## [1.0.0-dev.8](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-07)
+
+### ✨ New Features
+
+* expose prompt template placeholder requirements ([4e7d029](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/4e7d02993898ea36cc692251c8b3ad2c2cd1443e))
+* **prompt:** add complete-template rendering guard ([ad2804d](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/ad2804d32d92254cb6c91d9538798f112b712007))
+
+### 🐛 Bug Fixes
+
+* correct prompt placeholder matching pattern ([7a4ad9f](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/7a4ad9fbccbec943e2a69a1c69a8a93070138ed2))
+
 ## [1.0.0-dev.7](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-07)
 
 ### 🐛 Bug Fixes
