@@ -29,7 +29,9 @@ def make_minimal_dex(descriptor: str = "Lcom/example/Test;", method_name: str | 
     proto_ids_off = type_ids_off + 2 * 4
     method_ids_off = proto_ids_off + (12 if method_name else 0)
     class_defs_off = method_ids_off + (8 if method_name else 0)
-    string_data_off = class_defs_off + 32
+    class_data_off = class_defs_off + 32
+    class_data = bytes([0, 0, 1, 0, 0, 1, 0]) if method_name else b""
+    string_data_off = class_data_off + len(class_data)
     string_data = bytearray()
     string_offsets = []
     for value in strings:
@@ -60,6 +62,9 @@ def make_minimal_dex(descriptor: str = "Lcom/example/Test;", method_name: str | 
         struct.pack_into("<III", data, proto_ids_off, string_indexes["V"], 1, 0)
         struct.pack_into("<HHI", data, method_ids_off, 0, 0, string_indexes[method_name])
     struct.pack_into("<I", data, class_defs_off, 0)
+    struct.pack_into("<I", data, class_defs_off + 24, class_data_off if method_name else 0)
+    if method_name:
+        data[class_data_off:class_data_off + len(class_data)] = class_data
     data[string_data_off:] = string_data
     return bytes(data)
 
@@ -72,6 +77,7 @@ class DexInventoryTests(unittest.TestCase):
         self.assertEqual(result["classes"], ["Lcom/example/Test;"])
         self.assertEqual(result["package_counts"], {"com.example": 1})
         self.assertEqual(result["method_id_count"], 0)
+        self.assertEqual(result["declared_method_count"], 0)
 
     def test_parses_default_package(self) -> None:
         result = dex_inventory.parse_dex(make_minimal_dex("LMain;"))
@@ -84,6 +90,11 @@ class DexInventoryTests(unittest.TestCase):
             result["method_references"][0]["signature"],
             "Lcom/example/Test;->launch()V",
         )
+        self.assertEqual(result["declared_method_count"], 1)
+        declared = result["declared_methods"][0]
+        self.assertEqual(declared["signature"], "Lcom/example/Test;->launch()V")
+        self.assertEqual(declared["kind"], "direct")
+        self.assertTrue(declared["has_code"] is False)
 
     def test_rejects_non_dex_input(self) -> None:
         with self.assertRaises(dex_inventory.DexFormatError):
