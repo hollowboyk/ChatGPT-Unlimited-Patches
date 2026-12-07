@@ -71,6 +71,7 @@ object PromptLibrarySnapshotCodec {
             if (customCount !in 0..MAX_ENTRIES || favoriteCount !in 0..MAX_ENTRIES) return null
 
             val custom = ArrayList<PromptTemplate>(customCount)
+            val customIds = HashSet<String>()
             repeat(customCount) { index ->
                 val prefix = "custom.$index."
                 val id = properties.getProperty(prefix + "id") ?: return null
@@ -80,13 +81,16 @@ object PromptLibrarySnapshotCodec {
                     ?: return null
                 val description = properties.getProperty(prefix + "description") ?: return null
                 val content = properties.getProperty(prefix + "content") ?: return null
+
+                if (!id.startsWith("custom-") || id.length <= "custom-".length) return null
+                if (title.isBlank() || content.isBlank() || !customIds.add(id)) return null
                 custom += PromptTemplate(id, title, category, description, content)
             }
 
             val favorites = LinkedHashSet<String>()
             repeat(favoriteCount) { index ->
                 val id = properties.getProperty("favorites.$index") ?: return null
-                if (!favorites.add(id)) return null
+                if (id.isBlank() || !favorites.add(id)) return null
             }
 
             PromptLibrarySnapshot(custom, favorites)
