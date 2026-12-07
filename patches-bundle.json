@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-07T15:36:45",
-  "description": "## [1.0.0-dev.2](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-07)\n\n### ✨ New Features\n\n* **prompt:** add custom templates and favorites manager ([c6cd2a5](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/c6cd2a51cffeee9e17efd76420d1f6d6a662c791))\n* **prompt:** add local reusable prompt catalog ([2f0a8cf](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/2f0a8cf2d3dcf63f14f32767db8dd4949046b8bf))\n\n### 🐛 Bug Fixes\n\n* **prompt:** search all configured built-in templates ([05517aa](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/05517aac52c6d1bb82cbf1368d05440ca96b4467))",
-  "download_url": "https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/releases/download/v1.0.0-dev.2/patches-1.0.0-dev.2.mpp",
+  "created_at": "2026-12-07T15:45:49",
+  "description": "## [1.0.0-dev.3](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-07)\n\n### ✨ New Features\n\n* **prompt:** add platform-neutral persistence boundary ([ba1fa2d](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/ba1fa2dc9482aefb14f6374042fd7708ab7689a7))\n* **prompt:** add snapshot restore support ([e841848](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/e84184823e026fd609f5b58fc6fae8123369ff2d))\n* **prompt:** add versioned library snapshot codec ([bd37ba7](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/bd37ba756fdbfab164febb5b21b275a3361d415f))\n\n### 🐛 Bug Fixes\n\n* **prompt:** reject invalid snapshot entries ([faf17d7](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/faf17d7ac9394c9cc4ae5d74f3469602bac8d24f))",
+  "download_url": "https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/releases/download/v1.0.0-dev.3/patches-1.0.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.2"
+  "version": "1.0.0-dev.3"
 }
