@@ -51,9 +51,17 @@ class BackupArchiveTest {
     @Test
     fun rejectsCorruptAndUnsupportedArchives() {
         assertNull(BackupArchive.decode(byteArrayOf(1, 2, 3)))
-        val valid = BackupArchive.encode(BackupSnapshot(emptyList()))
-        val changed = valid.copyOf().also { it[it.lastIndex] = (it.last().toInt() xor 0x7f).toByte() }
-        assertNull(BackupArchive.decode(changed))
+        val unsupportedManifest = java.util.Properties().apply {
+            setProperty("schemaVersion", (BackupArchive.SCHEMA_VERSION + 1).toString())
+            setProperty("itemCount", "0")
+        }
+        val unsupportedArchive = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(unsupportedArchive).use { zip ->
+            zip.putNextEntry(java.util.zip.ZipEntry("manifest.properties"))
+            unsupportedManifest.store(zip, "unsupported schema")
+            zip.closeEntry()
+        }
+        assertNull(BackupArchive.decode(unsupportedArchive.toByteArray()))
     }
 
 
