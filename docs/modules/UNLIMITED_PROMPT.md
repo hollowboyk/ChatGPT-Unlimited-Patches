@@ -9,7 +9,7 @@ The first milestone is a local Kotlin prompt catalog and in-memory library manag
 - 10 built-in Portuguese prompt templates.
 - Categories for study, writing, programming, research, and daily tasks.
 - Search by title, description, category, or prompt body.
-- Stable IDs and placeholder replacement using keys such as `{{topic}}`.
+- Stable IDs, placeholder discovery in first-appearance order, missing-value detection, and replacement using keys such as `{{topic}}`.
 - In-memory favorites.
 - Add, update, and delete user-created templates.
 - Built-in templates are protected from deletion.
@@ -21,7 +21,7 @@ The first milestone is a local Kotlin prompt catalog and in-memory library manag
 
 ## Current capabilities
 
-Use `PromptCatalog.all`, `findById`, `byCategory`, and `search` to access built-in templates. Use `PromptTemplate.render(values)` to fill placeholders.
+Use `PromptCatalog.all`, `findById`, `byCategory`, and `search` to access built-in templates. Use `PromptTemplate.placeholderKeys()` to discover the fields required by a template, `missingPlaceholderKeys(values)` to identify fields that are empty or absent, and `render(values)` to fill supplied placeholders.
 
 Use `PromptLibrary` to combine built-in and custom templates, search the library, manage favorites, and perform custom-template CRUD operations. Call `snapshot()` to export its user data and `restoreSnapshot(snapshot)` to validate and restore it.
 
