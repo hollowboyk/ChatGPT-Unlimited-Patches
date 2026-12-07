@@ -1,3 +1,13 @@
+## [1.0.0-dev.6](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-07)
+
+### ✨ New Features
+
+* list methods declared by each DEX class ([7def15c](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/7def15c69b0778944d198f798ea472e58393221d))
+
+### 🐛 Bug Fixes
+
+* support dedicated Morphe package credentials ([4f58ccd](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/commit/4f58ccddeb4a0d4a6611c30f4014b8327c56ccab))
+
 ## [1.0.0-dev.5](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-07)
 
 ### ✨ New Features
