@@ -47,6 +47,13 @@ data class PromptTemplate(
         return result
     }
 
+    /**
+     * Renders the template only when every required placeholder has a value.
+     * Returns null when one or more required values are missing or blank.
+     */
+    fun renderIfComplete(values: Map<String, String>): String? =
+        if (missingPlaceholderKeys(values).isEmpty()) render(values) else null
+
     private companion object {
         val PLACEHOLDER_PATTERN = Regex("""\{\{([A-Za-z][A-Za-z0-9_]*)}}""")
     }
