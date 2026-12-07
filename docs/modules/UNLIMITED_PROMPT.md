@@ -28,7 +28,7 @@ Use `PromptLibrarySnapshotCodec.encode(snapshot)` and `decode(text)` to convert 
 
 ## Automated tests
 
-The module has JUnit tests covering snapshot encode/decode round-trips, unsupported schema versions, invalid custom entries, atomic restore rejection, successful restore, and favorite cleanup when deleting a custom prompt. The `buildAndroid` task is configured to run the unit tests before producing the patch bundle.
+The JUnit suite covers the 14-module catalog, prompt catalog IDs/search/category filtering/placeholder rendering, snapshot encode/decode round-trips, unsupported schema versions, invalid custom entries, atomic restore rejection, successful restore, and favorite cleanup when deleting a custom prompt. The `buildAndroid` task is configured to run the unit tests before producing the patch bundle.
 
 ## Important limitation
 
