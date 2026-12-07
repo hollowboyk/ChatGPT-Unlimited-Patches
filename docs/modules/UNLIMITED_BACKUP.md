@@ -7,7 +7,8 @@
 - Validation of archive schema, IDs, media types, duplicate entries, and sizes.
 - ZIP path allowlisting to reject unexpected files and traversal paths.
 - Bounded compressed and uncompressed data to reduce archive-bomb risk.
-- Unit tests for round trips and malformed/oversized inputs.
+- Prompt-library export/restore adapter for custom templates and favorites.
+- Unit tests for round trips, malformed/oversized inputs, and prompt-library restoration.
 
 ## Integration contract
 
@@ -17,7 +18,7 @@ The archive codec only serializes data explicitly passed by a caller. It does no
 
 - No Android file-picker or share-sheet integration.
 - No automatic backup scheduling.
-- No app-specific restore adapter.
+- No adapters for ChatGPT app settings, files, or other modules beyond this project's prompt library.
 - No on-device test against ChatGPT or Morphe.
 
 The module remains IN_DEVELOPMENT until those integration and device-validation steps are complete.
