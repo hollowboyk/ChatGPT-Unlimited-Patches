@@ -7,13 +7,22 @@ pluginManagement {
         maven {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/MorpheApp/registry")
+
+            // Empty GitHub Actions secrets are empty strings, not null.
+            // Ignore blanks so the standard GITHUB_TOKEN fallback still works.
+            val packageUser = providers.gradleProperty("gpr.user").orNull
+                ?.takeIf { it.isNotBlank() }
+                ?: System.getenv("MORPHE_GPR_USER")?.takeIf { it.isNotBlank() }
+                ?: System.getenv("GITHUB_ACTOR")?.takeIf { it.isNotBlank() }
+
+            val packageToken = providers.gradleProperty("gpr.key").orNull
+                ?.takeIf { it.isNotBlank() }
+                ?: System.getenv("MORPHE_GPR_TOKEN")?.takeIf { it.isNotBlank() }
+                ?: System.getenv("GITHUB_TOKEN")?.takeIf { it.isNotBlank() }
+
             credentials {
-                username = providers.gradleProperty("gpr.user").orNull
-                    ?: System.getenv("MORPHE_GPR_USER")
-                    ?: System.getenv("GITHUB_ACTOR")
-                password = providers.gradleProperty("gpr.key").orNull
-                    ?: System.getenv("MORPHE_GPR_TOKEN")
-                    ?: System.getenv("GITHUB_TOKEN")
+                username = packageUser
+                password = packageToken
             }
         }
         maven { url = uri("https://jitpack.io") }
