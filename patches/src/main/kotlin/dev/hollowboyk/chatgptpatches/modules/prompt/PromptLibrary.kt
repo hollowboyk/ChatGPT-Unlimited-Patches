@@ -24,15 +24,12 @@ class PromptLibrary(
         val normalized = query.trim()
         if (normalized.isEmpty()) return all()
 
-        val matchingBuiltIns = PromptCatalog.search(normalized)
-            .filter { builtIns.containsKey(it.id) }
-        val matchingCustom = customTemplates.values.filter { template ->
+        return all().filter { template ->
             template.title.contains(normalized, ignoreCase = true) ||
                 template.description.contains(normalized, ignoreCase = true) ||
                 template.category.label.contains(normalized, ignoreCase = true) ||
                 template.content.contains(normalized, ignoreCase = true)
         }
-        return matchingBuiltIns + matchingCustom
     }
 
     /**
