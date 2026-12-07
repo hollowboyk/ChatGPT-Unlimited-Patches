@@ -35,7 +35,7 @@ class ModuleCatalogTest {
         assertNotNull(translator)
         assertEquals(ImplementationStatus.IN_DEVELOPMENT, translator?.implementationStatus)
 
-        listOf("unlimited-research", "unlimited-code", "unlimited-files", "unlimited-pdf").forEach { id ->
+        listOf("unlimited-research", "unlimited-images", "unlimited-voice", "unlimited-code", "unlimited-files", "unlimited-memory", "unlimited-agent", "unlimited-gpts", "unlimited-model-switcher", "unlimited-pdf", "unlimited-web").forEach { id ->
             val module = ModuleCatalog.findById(id)
             assertNotNull(module)
             assertEquals(ImplementationStatus.IN_DEVELOPMENT, module?.implementationStatus)
