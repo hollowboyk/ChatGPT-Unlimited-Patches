@@ -21,7 +21,7 @@ enum class PatchModule(
     AGENT("unlimited-agent", "Unlimited Agent", "Agent workflow helpers using capabilities authorized for the account.", ImplementationStatus.PLANNED),
     GPTS("unlimited-gpts", "Unlimited GPTs", "GPT discovery and organization helpers for GPTs the account can access.", ImplementationStatus.PLANNED),
     MODEL_SWITCHER("unlimited-model-switcher", "Unlimited Model Switcher", "A model selector for models exposed by the installed client and authorized account.", ImplementationStatus.PLANNED),
-    PROMPT("unlimited-prompt", "Unlimited Prompt", "Prompt templates, editing, and reusable prompt organization.", ImplementationStatus.PLANNED),
+    PROMPT("unlimited-prompt", "Unlimited Prompt", "Prompt templates, editing, and reusable prompt organization.", ImplementationStatus.IN_DEVELOPMENT),
     TRANSLATOR("unlimited-translator", "Unlimited Translator", "Translation workflow helpers.", ImplementationStatus.PLANNED),
     PDF("unlimited-pdf", "Unlimited PDF", "PDF preparation and workflow helpers within supported file capabilities.", ImplementationStatus.PLANNED),
     WEB("unlimited-web", "Unlimited Web", "Web research workflow helpers using supported browsing capabilities.", ImplementationStatus.PLANNED),
