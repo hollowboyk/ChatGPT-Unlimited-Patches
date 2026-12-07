@@ -26,6 +26,10 @@ Use `PromptLibrary` to combine built-in and custom templates, search the library
 
 Use `PromptLibrarySnapshotCodec.encode(snapshot)` and `decode(text)` to convert snapshots to and from a versioned text representation. Unsupported versions and malformed data are rejected.
 
+## Automated tests
+
+The module has JUnit tests covering snapshot encode/decode round-trips, unsupported schema versions, invalid custom entries, atomic restore rejection, successful restore, and favorite cleanup when deleting a custom prompt. The `buildAndroid` task is configured to run the unit tests before producing the patch bundle.
+
 ## Important limitation
 
 This milestone prepares serialization and restoration, but does not yet write to disk. The library remains in memory unless a caller stores the encoded text. A real app-private storage adapter is still pending verification of the supported Morphe runtime API and storage lifecycle.
