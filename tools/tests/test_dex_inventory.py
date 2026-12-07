@@ -1,4 +1,4 @@
-"""Tests for the read-only DEX class inventory."""
+"""Tests for the read-only DEX class and method inventory."""
 from __future__ import annotations
 
 import contextlib
@@ -18,28 +18,48 @@ sys.path.insert(0, str(ROOT / "tools"))
 import dex_inventory  # noqa: E402
 
 
-def make_minimal_dex(descriptor: str = "Lcom/example/Test;") -> bytes:
-    encoded = descriptor.encode("utf-8")
-    string_off = 0x70
-    type_off = string_off + 4
-    class_off = type_off + 4
-    string_data_off = class_off + 32
-    string_data = bytes([len(descriptor)]) + encoded + b"\x00"
+def make_minimal_dex(descriptor: str = "Lcom/example/Test;", method_name: str | None = None) -> bytes:
+    strings = [descriptor]
+    if method_name is not None:
+        strings.append(method_name)
+    strings.append("V")
+    string_indexes = {value: index for index, value in enumerate(strings)}
+    string_ids_off = 0x70
+    type_ids_off = string_ids_off + len(strings) * 4
+    proto_ids_off = type_ids_off + 2 * 4
+    method_ids_off = proto_ids_off + (12 if method_name else 0)
+    class_defs_off = method_ids_off + (8 if method_name else 0)
+    string_data_off = class_defs_off + 32
+    string_data = bytearray()
+    string_offsets = []
+    for value in strings:
+        string_offsets.append(string_data_off + len(string_data))
+        encoded = value.encode("utf-8")
+        string_data.extend(bytes([len(value)]) + encoded + b"\x00")
     total_size = string_data_off + len(string_data)
     data = bytearray(total_size)
     data[0:8] = b"dex\n039\x00"
     struct.pack_into("<I", data, 32, total_size)
     struct.pack_into("<I", data, 36, 0x70)
     struct.pack_into("<I", data, 40, 0x12345678)
-    struct.pack_into("<I", data, 56, 1)
-    struct.pack_into("<I", data, 60, string_off)
-    struct.pack_into("<I", data, 64, 1)
-    struct.pack_into("<I", data, 68, type_off)
+    struct.pack_into("<I", data, 56, len(strings))
+    struct.pack_into("<I", data, 60, string_ids_off)
+    struct.pack_into("<I", data, 64, 2)
+    struct.pack_into("<I", data, 68, type_ids_off)
+    struct.pack_into("<I", data, 72, 1 if method_name else 0)
+    struct.pack_into("<I", data, 76, proto_ids_off if method_name else 0)
+    struct.pack_into("<I", data, 88, 1 if method_name else 0)
+    struct.pack_into("<I", data, 92, method_ids_off if method_name else 0)
     struct.pack_into("<I", data, 96, 1)
-    struct.pack_into("<I", data, 100, class_off)
-    struct.pack_into("<I", data, string_off, string_data_off)
-    struct.pack_into("<I", data, type_off, 0)
-    struct.pack_into("<I", data, class_off, 0)
+    struct.pack_into("<I", data, 100, class_defs_off)
+    for index, offset in enumerate(string_offsets):
+        struct.pack_into("<I", data, string_ids_off + index * 4, offset)
+    struct.pack_into("<I", data, type_ids_off, string_indexes[descriptor])
+    struct.pack_into("<I", data, type_ids_off + 4, string_indexes["V"])
+    if method_name:
+        struct.pack_into("<III", data, proto_ids_off, string_indexes["V"], 1, 0)
+        struct.pack_into("<HHI", data, method_ids_off, 0, 0, string_indexes[method_name])
+    struct.pack_into("<I", data, class_defs_off, 0)
     data[string_data_off:] = string_data
     return bytes(data)
 
@@ -51,10 +71,19 @@ class DexInventoryTests(unittest.TestCase):
         self.assertEqual(result["class_count"], 1)
         self.assertEqual(result["classes"], ["Lcom/example/Test;"])
         self.assertEqual(result["package_counts"], {"com.example": 1})
+        self.assertEqual(result["method_id_count"], 0)
 
     def test_parses_default_package(self) -> None:
         result = dex_inventory.parse_dex(make_minimal_dex("LMain;"))
         self.assertEqual(result["package_counts"], {"(default)": 1})
+
+    def test_parses_method_reference_signature(self) -> None:
+        result = dex_inventory.parse_dex(make_minimal_dex(method_name="launch"))
+        self.assertEqual(result["method_id_count"], 1)
+        self.assertEqual(
+            result["method_references"][0]["signature"],
+            "Lcom/example/Test;->launch()V",
+        )
 
     def test_rejects_non_dex_input(self) -> None:
         with self.assertRaises(dex_inventory.DexFormatError):
