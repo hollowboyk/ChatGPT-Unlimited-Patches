@@ -76,4 +76,22 @@ class PromptCatalogTest {
             prompt.render(mapOf("topic" to "Matemática"))
         )
     }
+
+    @Test
+    fun renderIfCompleteRejectsMissingOrBlankRequiredValues() {
+        val prompt = PromptTemplate(
+            id = "test-complete-render",
+            title = "Teste",
+            category = PromptCategory.STUDY,
+            description = "Validação de campos obrigatórios",
+            content = "Tema: {{topic}}; nível: {{level}}."
+        )
+
+        assertEquals(null, prompt.renderIfComplete(mapOf("topic" to "História")))
+        assertEquals(null, prompt.renderIfComplete(mapOf("topic" to "História", "level" to "  ")))
+        assertEquals(
+            "Tema: História; nível: iniciante.",
+            prompt.renderIfComplete(mapOf("topic" to "História", "level" to "iniciante"))
+        )
+    }
 }
