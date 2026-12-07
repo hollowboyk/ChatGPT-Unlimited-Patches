@@ -29,17 +29,18 @@ The Model Switcher is limited to models exposed by the installed client and auth
 
 The repository contains:
 - A Kotlin catalog and documented acceptance criteria for all 14 modules.
-- Platform-neutral local foundations and automated tests for module data models and validation.
-- A prompt-template catalog, custom prompt library, favorites, versioned snapshots, and file-backed persistence.
-- User-controlled memory notes with validated snapshots and file-backed persistence.
-- Bounded Agent plans with checklist rendering and validated snapshot persistence.
+- Local foundations and automated tests for module data models, validation, and persistence.
+- Prompt templates, custom prompt CRUD, favorites, snapshots, and file-backed persistence.
+- User-controlled memory notes and bounded Agent plans with persistence.
+- Research briefs, translation preferences/chunking, web source organization, GPT directory, and visible-model selection persistence.
+- An Unlimited Files metadata catalog with add/update/remove/search, tags, notes, versioned snapshots, and file-backed persistence.
 - A versioned ZIP backup format with SHA-256 integrity checks, path allowlisting, and bounded sizes.
 - APK/APKM/APKS/XAPK and DEX inventory tools with Python tests.
 - GitHub Actions workflows for Kotlin/Morphe builds and Python tooling tests.
 
-**Build evidence:** CI run [47879907740](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/actions/runs/47879907740) completed successfully on commit `4bd9315f859063cf198e417dfdc24c06d16dbc49`. It ran `./gradlew --no-daemon buildAndroid`, including Kotlin compilation, Android API checks, and the JUnit test task. The generated development artifact is available [here](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/actions/runs/47879907740/artifacts/16087332016).
+**Build evidence:** CI run [47890364965](https://github.com/hollowboyk/ChatGPT-Unlimited-Patches/actions/runs/47890364965) completed successfully on commit `73f5ccb575d2dc92b8df09d700add81f8ccd8dd9`. The latest Unlimited Files work has its own CI run; its result is pending and will be recorded after completion.
 
-These foundations are **not equivalent to 14 finished ChatGPT patches**. No ChatGPT-specific Morphe entry point or verified target-app fingerprint is currently included. The modules still need appropriate service/client integrations and target-device validation.
+These foundations are **not equivalent to 14 finished ChatGPT patches**. No ChatGPT-specific Morphe entry point or verified target-app fingerprint is currently included. The modules still need the appropriate client/service integrations and target-device validation.
 
 ## Build locally
 
@@ -61,7 +62,6 @@ See:
 - [APK and DEX analysis workflow](docs/ANALYSIS_WORKFLOW.md)
 
 ## Development principles
-
 - Keep modules independently scoped and testable.
 - Prefer local processing where practical.
 - Use legitimate, user-authorized services and APIs for network features.
