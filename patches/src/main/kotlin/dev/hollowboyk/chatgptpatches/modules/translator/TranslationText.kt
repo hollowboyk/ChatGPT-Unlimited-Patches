@@ -59,11 +59,12 @@ object TranslationTextChunker {
     }
 
     private fun findPreferredBoundary(text: String, start: Int, end: Int): Int {
-        val paragraph = text.lastIndexOf("\n\n", end - 1)
-        if (paragraph >= start) return paragraph + 2
+        val window = text.substring(start, end)
+        val paragraph = window.lastIndexOf("\n\n")
+        if (paragraph >= 0) return start + paragraph + 2
 
-        val sentence = text.lastIndexOf(". ", end - 1)
-        if (sentence >= start) return sentence + 2
+        val sentence = window.lastIndexOf(". ")
+        if (sentence >= 0) return start + sentence + 2
 
         for (index in end - 1 downTo start) {
             if (text[index].isWhitespace()) return index + 1
