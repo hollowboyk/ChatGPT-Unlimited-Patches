@@ -56,6 +56,42 @@ class BackupArchiveTest {
         assertNull(BackupArchive.decode(changed))
     }
 
+
+    @Test
+    fun rejectsPayloadWithIncorrectSha256Digest() {
+        val manifest = java.util.Properties().apply {
+            setProperty("schemaVersion", BackupArchive.SCHEMA_VERSION.toString())
+            setProperty("itemCount", "1")
+            setProperty("item.0.id", "settings")
+            setProperty("item.0.mediaType", "text/plain")
+            setProperty("item.0.size", "3")
+            setProperty("item.0.sha256", "00")
+        }
+        val archive = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(archive).use { zip ->
+            zip.putNextEntry(java.util.zip.ZipEntry("manifest.properties"))
+            manifest.store(zip, "test")
+            zip.closeEntry()
+            zip.putNextEntry(java.util.zip.ZipEntry("payload/0.bin"))
+            zip.write("abc".toByteArray())
+            zip.closeEntry()
+        }
+
+        assertNull(BackupArchive.decode(archive.toByteArray()))
+    }
+
+    @Test
+    fun rejectsUnexpectedArchivePaths() {
+        val archive = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(archive).use { zip ->
+            zip.putNextEntry(java.util.zip.ZipEntry("../outside.txt"))
+            zip.write("not allowed".toByteArray())
+            zip.closeEntry()
+        }
+
+        assertNull(BackupArchive.decode(archive.toByteArray()))
+    }
+
     @Test
     fun rejectsOversizedInput() {
         assertNull(BackupArchive.decode(ByteArray(BackupArchive.MAX_ARCHIVE_BYTES + 1)))
