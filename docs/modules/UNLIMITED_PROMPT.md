@@ -14,22 +14,26 @@ The first milestone is a local Kotlin prompt catalog and in-memory library manag
 - Add, update, and delete user-created templates.
 - Built-in templates are protected from deletion.
 - Custom template IDs must use the `custom-` prefix.
+- Export and restore of custom templates and favorites through a versioned snapshot.
+- A dependency-free text codec based on Java Properties, with validation for malformed or unsupported snapshots.
 
 ## Current capabilities
 
 Use `PromptCatalog.all`, `findById`, `byCategory`, and `search` to access built-in templates. Use `PromptTemplate.render(values)` to fill placeholders.
 
-Use `PromptLibrary` to combine built-in and custom templates, search the library, manage favorites, and perform custom-template CRUD operations.
+Use `PromptLibrary` to combine built-in and custom templates, search the library, manage favorites, and perform custom-template CRUD operations. Call `snapshot()` to export its user data and `restoreSnapshot(snapshot)` to validate and restore it.
+
+Use `PromptLibrarySnapshotCodec.encode(snapshot)` and `decode(text)` to convert snapshots to and from a versioned text representation. Unsupported versions and malformed data are rejected.
 
 ## Important limitation
 
-The library manager is currently in memory: custom templates and favorites are lost when its owning process is destroyed. Persistent storage is a separate future milestone and must use an explicit, documented storage design.
+This milestone prepares serialization and restoration, but does not yet write to disk. The library remains in memory unless a caller stores the encoded text. A real app-private storage adapter is still pending verification of the supported Morphe runtime API and storage lifecycle.
 
 ## Not implemented yet
 
 - No ChatGPT screen or button integration.
 - No Android clipboard action or UI.
-- No persistent favorites or custom-template storage.
+- No automatic persistent storage or app-private file adapter.
 - No Morphe patch entry point.
 - No APK-specific fingerprint or compatibility claim.
 
