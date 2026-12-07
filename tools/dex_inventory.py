@@ -108,8 +108,11 @@ def parse_dex(data: bytes, name: str = "classes.dex") -> dict:
         return data[cursor:end].decode("utf-8", errors="replace")
 
     classes = []
+    class_data_offsets = []
     for index in range(class_count):
-        class_index = u32(data, class_off + index * 32, file_size)
+        class_entry = class_off + index * 32
+        class_index = u32(data, class_entry, file_size)
+        class_data_offsets.append(u32(data, class_entry + 24, file_size))
         if class_index >= len(type_descriptors):
             raise DexFormatError("class_def references a missing type_id")
         descriptor_index = type_descriptors[class_index]
@@ -155,6 +158,49 @@ def parse_dex(data: bytes, name: str = "classes.dex") -> dict:
             "signature": signature,
         })
 
+    def read_class_methods(class_data_off: int) -> list[dict]:
+        if class_data_off == 0:
+            return []
+        if class_data_off < header_size or class_data_off >= file_size:
+            raise DexFormatError("class_data_item offset is outside the DEX file")
+        cursor = class_data_off
+        static_fields, cursor = read_uleb128(data, cursor, file_size)
+        instance_fields, cursor = read_uleb128(data, cursor, file_size)
+        direct_methods, cursor = read_uleb128(data, cursor, file_size)
+        virtual_methods, cursor = read_uleb128(data, cursor, file_size)
+        for _ in range(static_fields + instance_fields):
+            _field_index, cursor = read_uleb128(data, cursor, file_size)
+            _access_flags, cursor = read_uleb128(data, cursor, file_size)
+        declared = []
+        for method_group, group_name in (
+            (direct_methods, "direct"),
+            (virtual_methods, "virtual"),
+        ):
+            method_index = 0
+            for _ in range(method_group):
+                index_diff, cursor = read_uleb128(data, cursor, file_size)
+                access_flags, cursor = read_uleb128(data, cursor, file_size)
+                code_off, cursor = read_uleb128(data, cursor, file_size)
+                method_index += index_diff
+                if method_index >= len(method_references):
+                    raise DexFormatError("class_data_item references a missing method_id")
+                reference = method_references[method_index]
+                declared.append({
+                    **reference,
+                    "access_flags": access_flags,
+                    "kind": group_name,
+                    "has_code": code_off != 0,
+                    "code_off": code_off,
+                })
+        return declared
+
+    declared_methods = []
+    for class_index, data_offset in enumerate(class_data_offsets):
+        for method in read_class_methods(data_offset):
+            if method["owner"] != classes[class_index]:
+                raise DexFormatError("Declared method owner does not match class_def")
+            declared_methods.append(method)
+
     package_counts = Counter(
         descriptor[1:-1].rsplit("/", 1)[0].replace("/", ".")
         if "/" in descriptor[1:-1] else "(default)"
@@ -169,6 +215,8 @@ def parse_dex(data: bytes, name: str = "classes.dex") -> dict:
         "package_counts": dict(sorted(package_counts.items())),
         "method_id_count": len(method_references),
         "method_references": method_references,
+        "declared_method_count": len(declared_methods),
+        "declared_methods": sorted(declared_methods, key=lambda item: item["signature"]),
     }
 
 
