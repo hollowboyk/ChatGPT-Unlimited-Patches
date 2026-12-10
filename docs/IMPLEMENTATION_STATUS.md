@@ -10,6 +10,8 @@ Last reviewed: 2026-12-10
   per-field Base64 serialization.
 - `LocalTranslationWorkflow`: local translation prompt generation with source/target
   language, tone, formatting, and code/name preservation options.
+- `LocalTemplateBackup`: versioned ZIP export/import for explicitly supplied local
+  templates, with size/count validation; it does not back up account or conversation data.
 - Documentation for local storage and translation prompt workflows.
 
 These are reusable local foundations. They are not evidence that the 14 modules
@@ -18,9 +20,9 @@ are fully integrated into the ChatGPT Android interface.
 ## Module implementation status
 
 The authoritative per-module status is in [modules/modules.json](../modules/modules.json).
-Code, memory, prompt, and translator have partial local foundations. Research,
+Code, memory, prompt, translator, and backup have partial local foundations. Research,
 images, voice, files, agent, GPTs, model switching, and web remain blocked on
-verified client hooks. PDF and backup remain planned.
+verified client hooks. PDF remains planned. Backup now has a local template archive foundation, but is not yet wired to a user interface.
 
 ## Integration and compatibility limits
 
