@@ -35,7 +35,18 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Build and run Android API checks
+      - name: Build and package Morphe patches
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid --no-daemon
+        run: ./gradlew :patches:buildAndroid :patches:publish --no-daemon
+
+      - name: Upload Morphe build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-build-${{ github.run_number }}
+          path: |
+            patches/build/libs/*.mpp
+            patches/build/libs/*.jar
+            extensions/extension/build/outputs/**/*.mpe
+          if-no-files-found: error
+          retention-days: 14
