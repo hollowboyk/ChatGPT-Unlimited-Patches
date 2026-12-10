@@ -1,37 +1,47 @@
 # V1 implementation status
 
-Last reviewed: 2026-12-07
+Last reviewed: 2026-12-10
 
-## What is present in the repository
+## Implemented local foundations
 
-- Morphe Gradle template and declared toolchain versions.
-- Project metadata, release workflow, and a starter patch module.
-- A versioned manifest defining the 14 requested V1 modules and their permitted scope.
-- Automated manifest/policy validation and a CI build-validation workflow.
+- Morphe Gradle project metadata, patch-list generation, CI and policy validation.
+- A 14-module catalogue with explicit safety boundaries.
+- `LocalTemplateStore`: file-backed local template persistence with validation and
+  per-field Base64 serialization.
+- `LocalTranslationWorkflow`: local translation prompt generation with source/target
+  language, tone, formatting, and code/name preservation options.
+- Documentation for local storage and translation prompt workflows.
 
-## What is not yet complete
+These are reusable local foundations. They are not evidence that the 14 modules
+are fully integrated into the ChatGPT Android interface.
 
-The 14 feature modules are **not** implemented as working ChatGPT app patches. The repository does not yet contain verified ChatGPT class/method fingerprints, executable feature patches, or device test evidence.
+## Module implementation status
 
-The previous example patch was a generic template, not a ChatGPT patch, and referenced a fingerprint that was not present in the checked-in source tree. It must not be presented as a working feature.
+The authoritative per-module status is in [modules/modules.json](../modules/modules.json).
+Code, memory, prompt, and translator have partial local foundations. Research,
+images, voice, files, agent, GPTs, model switching, and web remain blocked on
+verified client hooks. PDF and backup remain planned.
 
-## Why implementation is gated
+## Integration and compatibility limits
 
-A reliable patch must be built against the exact target APK and verified class/method structure. The reference APK discussed during planning is ChatGPT Android 1.2026.335 (versionCode 2633517), package `com.openai.chatgpt`. This is a reference only: the APK's current signature, split layout, class fingerprints, and compatibility with the selected Morphe release have not been independently validated in this repository.
+The target ChatGPT APK reference is 1.2026.335 (versionCode 2633517), package
+`com.openai.chatgpt`. It is reference-only and has not been independently
+validated for signature, split layout, class/method fingerprints, or compatibility
+with the selected Morphe toolchain.
 
-No speculative bytecode edits will be shipped. Guessing fingerprints can create a patch that silently fails or destabilizes the app.
+A working client patch requires exact, verified hooks from the target APK.
+No speculative bytecode edits are shipped. The repository does not claim to remove
+subscription requirements, server-side quotas, upload limits, or model access
+restrictions. It does not extract credentials, session tokens, or hidden server data.
 
-## Stage status
+## Release gates
 
-| Stage | Status | Evidence / exit criteria |
-|---|---|---|
-| 1. Local foundations and persistence | Partial | Module manifest and policy checks exist; local persistence implementation and tests remain |
-| 2. Advanced module implementations | Blocked | Requires verified app hooks; 14 modules are catalogued, not implemented |
-| 3. Morphe and ChatGPT integration | Partial | Morphe toolchain declared; target compatibility and real patch loading remain unverified |
-| 4. Real app testing | Not started | Requires installation and tests on a real Android device |
-| 5. V1 release preparation | Partial | CI and release documentation are prepared; signed bundle and release artifacts remain |
-| 6. Final validation | Not passed | Must pass all build, compatibility, security, and device-test gates below |
+1. Compile the patch project and run repository validation.
+2. Verify generated Morphe bundle contents and module metadata.
+3. Test installation and patch loading against the exact target APK on a real device.
+4. Exercise each implemented feature and verify safe failure behavior.
+5. Publish a ZIP only after artifact contents and compatibility have been checked.
 
-## Release rule
-
-Do not tag or announce V1 as complete until every release gate in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) is satisfied. A successful compilation alone does not prove app compatibility.
+A successful compile is necessary but does not prove runtime compatibility.
+Until device validation is complete, the project must be labelled an experimental
+development build, not a finished unlimited ChatGPT release.
