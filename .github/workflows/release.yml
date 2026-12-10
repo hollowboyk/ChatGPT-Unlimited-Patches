@@ -50,13 +50,12 @@ jobs:
           subject-name: 'Morphe Patches ${{ steps.release.outputs.new_release_git_tag }}'
           subject-path: patches/build/libs/patches-*.mpp
 
-      # Always verify compilation when semantic-release did not publish a release.
-      # This covers non-main/dev branches, chore commits, docs commits, etc.
+      # Clean must run before build; putting it after build deletes the outputs.
       - name: Verify project compiles
         if: steps.release.outputs.new_release_published != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid clean --no-daemon
+        run: ./gradlew clean :patches:buildAndroid --no-daemon
 
       - name: Upload Morphe build outputs
         if: steps.release.outputs.new_release_published != 'true' && success()
@@ -64,7 +63,7 @@ jobs:
         with:
           name: morphe-patches-${{ github.sha }}
           path: |
-            patches/build/libs/*.mpp
+            patches/build/libs/*
             modules/modules.json
             docs/IMPLEMENTATION_STATUS.md
             docs/LOCAL_TEMPLATE_STORAGE.md
