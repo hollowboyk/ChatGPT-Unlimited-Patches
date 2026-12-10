@@ -8,10 +8,8 @@ import java.util.Base64
 import java.util.Properties
 
 /**
- * A small, file-backed store for user-created prompt and code templates.
- *
- * The caller chooses the storage directory. This class does not inspect or modify
- * ChatGPT private app data, credentials, cookies, or session state.
+ * File-backed storage for user-created prompt and code templates.
+ * The caller supplies an app-controlled path; no ChatGPT private data is accessed.
  */
 data class LocalTemplate(
     val id: String,
@@ -60,14 +58,16 @@ class LocalTemplateStore(private val storageFile: File) {
         FileInputStream(storageFile).use { properties.load(it) }
         val result = linkedMapOf<String, LocalTemplate>()
         for (id in properties.stringPropertyNames()) {
-            val encoded = properties.getProperty(id) ?: continue
-            val fields = decode(encoded).split(DELIMITER)
-            if (fields.size != 4) continue
-            val title = fields[0]
-            val content = fields[1]
-            val category = fields[2]
-            val updatedAt = fields[3].toLongOrNull() ?: 0L
-            result[id] = LocalTemplate(id, title, content, category, updatedAt)
+            validateId(id)
+            val fields = properties.getProperty(id).split(FIELD_SEPARATOR)
+            if (fields.size != FIELD_COUNT) continue
+            try {
+                val decoded = fields.map(::decode)
+                val updatedAt = decoded[3].toLongOrNull() ?: continue
+                result[id] = LocalTemplate(id, decoded[0], decoded[1], decoded[2], updatedAt)
+            } catch (_: IllegalArgumentException) {
+                // Ignore malformed individual records rather than failing the whole store.
+            }
         }
         return result
     }
@@ -82,12 +82,10 @@ class LocalTemplateStore(private val storageFile: File) {
         val properties = Properties()
         entries.values.forEach { template ->
             val payload = listOf(
-                template.title,
-                template.content,
-                template.category,
+                template.title, template.content, template.category,
                 template.updatedAtEpochMillis.toString(),
-            ).joinToString(DELIMITER)
-            properties.setProperty(template.id, encode(payload))
+            ).joinToString(FIELD_SEPARATOR) { encode(it) }
+            properties.setProperty(template.id, payload)
         }
 
         val temporary = File(parent, storageFile.name + ".tmp")
@@ -107,10 +105,12 @@ class LocalTemplateStore(private val storageFile: File) {
 
     private fun validate(template: LocalTemplate) {
         validateId(template.id)
-        require(template.title.isNotBlank()) { "Template title cannot be blank" }
-        require(template.title.length <= 120) { "Template title is too long" }
-        require(template.content.isNotBlank()) { "Template content cannot be blank" }
-        require(template.content.length <= MAX_CONTENT_LENGTH) { "Template content is too long" }
+        require(template.title.isNotBlank() && template.title.length <= 120) {
+            "Template title must contain 1 to 120 characters"
+        }
+        require(template.content.isNotBlank() && template.content.length <= MAX_CONTENT_LENGTH) {
+            "Template content must contain 1 to $MAX_CONTENT_LENGTH characters"
+        }
         require(template.category.isNotBlank() && template.category.length <= 40) {
             "Template category must contain 1 to 40 characters"
         }
@@ -128,6 +128,7 @@ class LocalTemplateStore(private val storageFile: File) {
 
     private companion object {
         const val MAX_CONTENT_LENGTH = 100_000
-        const val DELIMITER = "\u001F"
+        const val FIELD_COUNT = 4
+        const val FIELD_SEPARATOR = "."
     }
 }
