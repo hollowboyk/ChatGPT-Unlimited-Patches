@@ -20,19 +20,89 @@
     "accessHiddenServerData": false
   },
   "modules": [
-    {"id":"unlimited-research","name":"Unlimited Research","scope":"Organize and expose research workflows already available to the signed-in account.","implementationStatus":"blocked-on-verified-client-hooks"},
-    {"id":"unlimited-images","name":"Unlimited Images","scope":"Organize image-generation entry points and user-controlled local results.","implementationStatus":"blocked-on-verified-client-hooks"},
-    {"id":"unlimited-voice","name":"Unlimited Voice","scope":"Improve navigation and controls for voice features already available to the account.","implementationStatus":"blocked-on-verified-client-hooks"},
-    {"id":"unlimited-code","name":"Unlimited Code","scope":"Provide local code snippets, templates, and workflow conveniences.","implementationStatus":"partial-local-template-foundation"},
-    {"id":"unlimited-files","name":"Unlimited Files","scope":"Organize supported attachment workflows without changing service upload limits.","implementationStatus":"blocked-on-verified-client-hooks"},
-    {"id":"unlimited-memory","name":"Unlimited Memory","scope":"Manage user-visible local notes and exports; never access hidden server memory.","implementationStatus":"partial-local-storage-foundation"},
-    {"id":"unlimited-agent","name":"Unlimited Agent","scope":"Provide shortcuts for agent capabilities authorized by the client and account.","implementationStatus":"blocked-on-verified-client-hooks"},
-    {"id":"unlimited-gpts","name":"Unlimited GPTs","scope":"Organize GPTs already available to the signed-in account.","implementationStatus":"blocked-on-verified-client-hooks"},
-    {"id":"unlimited-model-switcher","name":"Unlimited Model Switcher","scope":"Present models exposed by the installed client and account.","implementationStatus":"blocked-on-verified-client-hooks"},
-    {"id":"unlimited-prompt","name":"Unlimited Prompt","scope":"Store, search, edit, import, and export user-created prompt templates locally.","implementationStatus":"partial-local-template-foundation"},
-    {"id":"unlimited-translator","name":"Unlimited Translator","scope":"Build local translation prompts for user-controlled handoff to a provider.","implementationStatus":"partial-local-prompt-workflow"},
-    {"id":"unlimited-pdf","name":"Unlimited PDF","scope":"Prepare and organize local PDFs for workflows supported by the client.","implementationStatus":"planned"},
-    {"id":"unlimited-web","name":"Unlimited Web","scope":"Organize web/search workflows already authorized by the account.","implementationStatus":"blocked-on-verified-client-hooks"},
-    {"id":"unlimited-backup","name":"Unlimited Backup","scope":"Export and restore explicitly selected local settings and user-created data.","implementationStatus":"planned"}
+    {
+      "id": "unlimited-research",
+      "name": "Unlimited Research",
+      "scope": "Organize and expose research workflows already available to the signed-in account.",
+      "implementationStatus": "blocked-on-verified-client-hooks"
+    },
+    {
+      "id": "unlimited-images",
+      "name": "Unlimited Images",
+      "scope": "Organize image-generation entry points and user-controlled local results.",
+      "implementationStatus": "blocked-on-verified-client-hooks"
+    },
+    {
+      "id": "unlimited-voice",
+      "name": "Unlimited Voice",
+      "scope": "Improve navigation and controls for voice features already available to the account.",
+      "implementationStatus": "blocked-on-verified-client-hooks"
+    },
+    {
+      "id": "unlimited-code",
+      "name": "Unlimited Code",
+      "scope": "Provide local code snippets, templates, and workflow conveniences.",
+      "implementationStatus": "partial-local-template-foundation"
+    },
+    {
+      "id": "unlimited-files",
+      "name": "Unlimited Files",
+      "scope": "Organize supported attachment workflows without changing service upload limits.",
+      "implementationStatus": "blocked-on-verified-client-hooks"
+    },
+    {
+      "id": "unlimited-memory",
+      "name": "Unlimited Memory",
+      "scope": "Manage user-visible local notes and exports; never access hidden server memory.",
+      "implementationStatus": "partial-local-storage-foundation"
+    },
+    {
+      "id": "unlimited-agent",
+      "name": "Unlimited Agent",
+      "scope": "Provide shortcuts for agent capabilities authorized by the client and account.",
+      "implementationStatus": "blocked-on-verified-client-hooks"
+    },
+    {
+      "id": "unlimited-gpts",
+      "name": "Unlimited GPTs",
+      "scope": "Organize GPTs already available to the signed-in account.",
+      "implementationStatus": "blocked-on-verified-client-hooks"
+    },
+    {
+      "id": "unlimited-model-switcher",
+      "name": "Unlimited Model Switcher",
+      "scope": "Present models exposed by the installed client and account.",
+      "implementationStatus": "blocked-on-verified-client-hooks"
+    },
+    {
+      "id": "unlimited-prompt",
+      "name": "Unlimited Prompt",
+      "scope": "Store, search, edit, import, and export user-created prompt templates locally.",
+      "implementationStatus": "partial-local-template-foundation"
+    },
+    {
+      "id": "unlimited-translator",
+      "name": "Unlimited Translator",
+      "scope": "Build local translation prompts for user-controlled handoff to a provider.",
+      "implementationStatus": "partial-local-prompt-workflow"
+    },
+    {
+      "id": "unlimited-pdf",
+      "name": "Unlimited PDF",
+      "scope": "Prepare and organize local PDFs for workflows supported by the client.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "unlimited-web",
+      "name": "Unlimited Web",
+      "scope": "Organize web/search workflows already authorized by the account.",
+      "implementationStatus": "blocked-on-verified-client-hooks"
+    },
+    {
+      "id": "unlimited-backup",
+      "name": "Unlimited Backup",
+      "scope": "Export and restore explicitly selected local settings and user-created data.",
+      "implementationStatus": "partial-local-template-backup-foundation"
+    }
   ]
 }
