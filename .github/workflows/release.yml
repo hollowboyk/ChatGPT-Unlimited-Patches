@@ -57,3 +57,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid clean --no-daemon
+
+      - name: Upload Morphe build outputs
+        if: steps.release.outputs.new_release_published != 'true' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-patches-${{ github.sha }}
+          path: |
+            patches/build/libs/*.mpp
+            modules/modules.json
+            docs/IMPLEMENTATION_STATUS.md
+            docs/LOCAL_TEMPLATE_STORAGE.md
+            docs/LOCAL_TRANSLATION_WORKFLOW.md
+          if-no-files-found: error
+          retention-days: 14
